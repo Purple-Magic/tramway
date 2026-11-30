@@ -298,14 +298,32 @@
     box-shadow: none;
   }
 
+  /* 8px gap on the left, top and bottom: the burger sits in a 40px square inside the 56px bar */
+  #desktop-navbar {
+    padding-inline: 0;
+  }
+
+  #desktop-navbar > .tramway-navbar--bar {
+    padding-inline: 0.5rem;
+  }
+
   .tramway-navbar__toggle {
     width: 2.5rem;
     height: 2.5rem;
     min-width: 0;
     min-height: 0;
     padding: 0;
-    font-size: 1.125rem;
-    line-height: 1;
+  }
+
+  /* Drawn with CSS (not a text glyph) so its centre is exactly the button's centre */
+  .tramway-navbar__burger {
+    display: block;
+    width: 1.125rem;
+    height: 0.75rem;
+    background:
+      linear-gradient(currentColor, currentColor) top / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) bottom / 100% 2px no-repeat;
   }
 
   /* Full-screen menu: large, easy-to-tap rows (48px+) */
