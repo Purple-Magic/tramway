@@ -71,8 +71,8 @@
     align-items: center;
     justify-content: center;
     flex: none;
-    width: 2rem;
-    height: 2rem;
+    width: 1.75rem;
+    height: 1.75rem;
     padding: 0;
     border: 1px solid var(--tramway-color-border);
     border-radius: var(--tramway-radius-sm);
@@ -157,6 +157,7 @@
 @media (min-width: 768px) {
   #desktop-navbar[data-direction='vertical'] {
     width: var(--tramway-shell-sidebar-width);
+    transition: width var(--tramway-duration-base) var(--tramway-ease-standard);
     padding: 0;
     border-right: 1px solid var(--tramway-color-border);
     box-shadow: none;
@@ -206,6 +207,10 @@
     gap: 0.25rem;
   }
 
+  .tramway-navbar-desktop-vertical-list + .tramway-navbar-desktop-vertical-list {
+    padding-top: 1.625rem;
+  }
+
   .tramway-navbar-desktop-vertical-list > li {
     width: 100%;
   }
@@ -219,7 +224,7 @@
   /* Collapse button sits in the brand row; when collapsed it is an invisible overlay on the brand tile */
   #desktop-navbar-toggle-wrapper {
     position: absolute;
-    top: 1rem;
+    top: 1.125rem;
     right: 1rem;
     z-index: 1;
     width: auto;
@@ -237,5 +242,42 @@
     height: 1.75rem;
     border-color: transparent;
     color: transparent;
+  }
+}
+
+/* Collapsed-sidebar tooltip bubble (positioned by the `tramway-navbar` controller) */
+.tramway-tooltip-bubble {
+  position: fixed;
+  z-index: var(--tramway-z-toast);
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--tramway-color-border-strong);
+  border-radius: var(--tramway-radius-sm);
+  background-color: var(--tramway-color-surface-raised);
+  box-shadow: var(--tramway-shadow-raised);
+  color: var(--tramway-color-text-primary);
+  font-size: var(--tramway-text-caption-size);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%);
+  transition: opacity var(--tramway-duration-fast) var(--tramway-ease-standard);
+}
+
+.tramway-tooltip-bubble[data-visible='true'] {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Phone top bar: 56px, surface, bottom border (TimeMagic mobile header) */
+@media (max-width: 767.98px) {
+  #desktop-navbar {
+    height: var(--tramway-shell-mobile-header-height);
+    padding-block: 0;
+    background-color: var(--tramway-color-surface);
+    border-bottom: 1px solid var(--tramway-color-border);
+    box-shadow: none;
   }
 }

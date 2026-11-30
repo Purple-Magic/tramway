@@ -306,6 +306,35 @@ class Navbar extends Controller {
     window.addEventListener('resize', this.handleResize)
 
     this.syncDesktopExpandedState()
+    this.setupCollapsedTooltips()
+  }
+
+  // Collapsed sidebar: a single fixed bubble shows the label of the hovered/focused icon (like TimeMagic).
+  setupCollapsedTooltips() {
+    if (!this.isVertical() || !this.desktopMenu) return
+
+    this.tooltipBubble = document.createElement('div')
+    this.tooltipBubble.className = 'tramway-tooltip-bubble'
+    this.tooltipBubble.setAttribute('role', 'tooltip')
+    this.element.appendChild(this.tooltipBubble)
+
+    this.showTooltip = (event) => {
+      const item = event.target.closest('.tramway-nav-item')
+      const collapsed = this.root.getAttribute('data-tramway-navbar-expanded') === 'false'
+      if (!item || !collapsed || !item.title) return
+
+      const rect = item.getBoundingClientRect()
+      this.tooltipBubble.textContent = item.title
+      this.tooltipBubble.style.left = `${rect.right + 8}px`
+      this.tooltipBubble.style.top = `${rect.top + rect.height / 2}px`
+      this.tooltipBubble.dataset.visible = 'true'
+    }
+    this.hideTooltip = () => { this.tooltipBubble.dataset.visible = 'false' }
+
+    this.desktopMenu.addEventListener('mouseover', this.showTooltip)
+    this.desktopMenu.addEventListener('focusin', this.showTooltip)
+    this.desktopMenu.addEventListener('mouseout', this.hideTooltip)
+    this.desktopMenu.addEventListener('focusout', this.hideTooltip)
   }
 
   readStoredExpanded() {
@@ -325,6 +354,7 @@ class Navbar extends Controller {
   }
 
   disconnect() {
+    if (this.tooltipBubble) this.tooltipBubble.remove()
     document.removeEventListener('turbo:before-cache', this.handleBeforeCache)
     window.removeEventListener('resize', this.handleResize)
   }
