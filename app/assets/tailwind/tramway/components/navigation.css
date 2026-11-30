@@ -288,4 +288,42 @@
     border-bottom: 1px solid var(--tramway-color-border);
     box-shadow: none;
   }
+
+  /* Bar content is vertically centred in the 56px bar (burger and title share one centre line) */
+  #desktop-navbar > .tramway-navbar--bar {
+    height: 100%;
+    padding-block: 0;
+    align-items: center;
+  }
+
+  .tramway-navbar__toggle {
+    width: 2.5rem;
+    height: 2.5rem;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    font-size: 1.125rem;
+    line-height: 1;
+  }
+
+  /* Full-screen menu: large, easy-to-tap rows (48px+) */
+  #mobile-menu li > form {
+    display: block;
+    width: 100%;
+  }
+
+  #mobile-menu .tramway-nav-item {
+    display: flex;
+    width: 100%;
+    min-height: 3rem;
+    padding-inline: 1rem;
+    gap: 1rem;
+    font-size: 1.0625rem;
+  }
+
+  #mobile-menu .tramway-nav-item__icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 1.25rem;
+  }
 }
