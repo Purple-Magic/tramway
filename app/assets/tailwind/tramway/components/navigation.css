@@ -141,6 +141,11 @@
     font-size: 1.0625rem;
   }
 
+  .tramway-nav-item__icon > i {
+    font-size: inherit;
+    line-height: 1;
+  }
+
   .tramway-nav-item__label {
     flex: 1;
     min-width: 0;

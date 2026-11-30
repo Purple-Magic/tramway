@@ -14,7 +14,7 @@ module Tramway
       end
 
       def icon_classes
-        [@icon, 'tramway-navbar-item-icon tramway-nav-item__icon'].join(' ')
+        'tramway-navbar-item-icon tramway-nav-item__icon'
       end
     end
   end
