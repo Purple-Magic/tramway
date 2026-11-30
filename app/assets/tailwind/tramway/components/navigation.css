@@ -223,7 +223,9 @@
   html[data-tramway-navbar-expanded='false'] #desktop-navbar-content .tramway-navbar-item {
     width: 2.625rem;
     margin-inline: auto;
+    padding-inline: 0;
     gap: 0;
+    justify-content: center;
   }
 
   /* Collapse button sits in the brand row; when collapsed it is an invisible overlay on the brand tile */
