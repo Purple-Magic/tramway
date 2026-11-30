@@ -24,6 +24,8 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'dry-initializer'
   spec.add_dependency 'dry-struct'
   spec.add_dependency 'font-awesome-rails'
+  # haml < 7.5.2 cannot parse nested attribute hashes (`data: { ... }`) when Prism >= 2 is installed
+  spec.add_dependency 'haml', '>= 7.5.2'
   spec.add_dependency 'haml-rails'
   spec.add_dependency 'kaminari'
   spec.add_dependency 'pg_search'

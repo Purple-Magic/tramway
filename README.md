@@ -62,6 +62,8 @@ The install generator adds the required gems (`haml-rails`, `kaminari`, `view_co
 application's Gemfile—if they are not present—appends the Tailwind safelist configuration Tramway ships with, and injects the
 Trix stylesheet and JavaScript tags into your application layout (required for `rich_text_area`).
 
+Tramway requires `haml >= 7.5.2`: older Haml versions cannot parse nested attribute hashes (`data: { ... }`) when Prism 2.x is installed. If you see a Haml `SyntaxError` after updating Prism, run `bundle update haml prism`.
+
 ## Getting Started
 
 **Step 1**
