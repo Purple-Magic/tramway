@@ -282,7 +282,7 @@
 /* Phone top bar: 56px, surface, bottom border (TimeMagic mobile header) */
 @media (max-width: 767.98px) {
   #desktop-navbar {
-    height: var(--tramway-shell-mobile-header-height);
+    height: calc(var(--tramway-shell-mobile-header-height) + 1px); /* +1px border: content area is exactly 56px */
     padding-block: 0;
     background-color: var(--tramway-color-surface);
     border-bottom: 1px solid var(--tramway-color-border);
@@ -294,6 +294,8 @@
     height: 100%;
     padding-block: 0;
     align-items: center;
+    background: transparent;
+    box-shadow: none;
   }
 
   .tramway-navbar__toggle {
