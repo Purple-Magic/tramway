@@ -2,6 +2,8 @@
 
 ## 5.0.0.2
 
+- Every checkbox inside a `tramway-form` card (including a plain `check_box_tag`) gets the TimeMagic checkbox look.
+
 - `tramway_form_for` wraps its content in the `tramway-form` card itself (TimeMagic form layout), so host forms need no
   extra markup. Opt out with `card: false`; forms with their own `class:`, `html: { class: }` or `horizontal:` are not
   wrapped.

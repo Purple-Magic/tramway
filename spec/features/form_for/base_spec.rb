@@ -31,19 +31,19 @@ feature 'Form For Base Test', :js, type: :feature do
 
     scenario 'check checkbox' do
       expect(page).to have_selector('label.tramway-form__check input[type="checkbox"]', visible: :all)
-      checkbox = find('input[type="checkbox"]', visible: :all)
+      checkbox = find('input.tramway-form__check-input', visible: :all)
       expect(checkbox[:class].split).to include(*expected_classes.fetch(:checkbox_input))
     end
 
     scenario 'keeps unchecked checkbox visible' do
-      checkbox = find('input[type="checkbox"]')
+      checkbox = find('input.tramway-form__check-input')
 
       expect(checkbox[:style]).to be_blank
       expect(checkbox).not_to be_checked
     end
 
     scenario 'toggle checkbox' do
-      find('input[type="checkbox"]').click
+      find('input.tramway-form__check-input').click
 
       expect(page).to have_selector('input[type="checkbox"].tramway-form__check-input:checked')
     end

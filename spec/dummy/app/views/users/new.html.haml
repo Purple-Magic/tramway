@@ -8,6 +8,7 @@
   = f.select :country, [['Velmora', 'vm'], ['Dravara', 'dv']], label: 'Country'
   = f.text_area :personal_info, label: 'Personal info'
   = f.check_box :permissions, label: 'Permissions'
+  = check_box_tag 'legacy_flag', '1', true, id: 'legacy_flag'
   = f.date_field :birthday, label: 'Birthday', icon: 'fa fa-calendar', value: nil
   = f.datetime_field :joined_at, label: 'Joined at', icon: 'fa-solid fa-clock', value: nil
   - roles = [['Admin', 'admin'], ['User', 'user'], ['Manager', 'manager'], ['Auditor', 'auditor'], ['Operator', 'operator'], ['Editor', 'editor'], ['Reviewer', 'reviewer'], ['Support', 'support']]

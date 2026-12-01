@@ -37,4 +37,18 @@ feature 'Date and datetime pickers', :js, type: :feature do
     expect(page).to have_css '.tramway-form__field > .tramway-form__control'
     expect(page).to have_css '.tramway-form', count: 1
   end
+
+  scenario 'styles a plain check_box_tag inside the form card like the Tramway checkbox' do
+    style = page.evaluate_script(<<~JS)
+      (() => {
+        const box = document.getElementById('legacy_flag');
+        const css = getComputedStyle(box);
+        return { appearance: css.appearance, width: css.width, background: css.backgroundColor };
+      })()
+    JS
+
+    expect(style['appearance']).to eq 'none'
+    expect(style['width']).to eq '18px'
+    expect(style['background']).not_to eq 'rgba(0, 0, 0, 0)'
+  end
 end
