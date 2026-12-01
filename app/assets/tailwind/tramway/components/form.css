@@ -52,7 +52,6 @@
 
   .tramway-form__label {
     display: block;
-    margin-bottom: 0.125rem;
     color: var(--tramway-color-text-secondary);
     font-size: var(--tramway-text-label-size);
     font-weight: var(--tramway-text-label-weight);
@@ -136,6 +135,11 @@
     background-image: none;
   }
 
+  .tramway-form__select[multiple] option {
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--tramway-radius-sm);
+  }
+
   .tramway-form__select[multiple] option:checked {
     background-color: var(--tramway-color-accent-surface);
     color: var(--tramway-color-text-primary);
@@ -159,12 +163,10 @@
     cursor: pointer;
   }
 
-  @media (hover: hover) {
-    .tramway-form__input:hover,
-    .tramway-form__textarea:hover,
-    .tramway-form__select:hover {
-      border-color: var(--tramway-color-border-strong);
-    }
+  .tramway-form__input:hover,
+  .tramway-form__textarea:hover,
+  .tramway-form__select:hover {
+    border-color: var(--tramway-color-border-strong);
   }
 
   .tramway-form__input:focus-visible,
