@@ -11,15 +11,15 @@ module Tramway
 
       FORM_SIZES = %i[small medium large].freeze
 
-      def tramway_form_for(object, *, size: :medium, **options, &)
-        form_object_class = object.is_a?(Tramway::BaseForm) ? object.class : nil
+      # The form content is wrapped in the `tramway-form` card (TimeMagic form layout) unless `card: false` is passed
+      # or the form brings its own styling (`class:`, `html: { class: }`, `horizontal:`), e.g. an inline form.
+      def tramway_form_for(object, *, size: :medium, card: nil, **options, &)
+        card = [options[:class], options.dig(:html, :class), options[:horizontal]].none?(&:present?) if card.nil?
 
-        form_for(object, *, **options.merge(
-          builder: Tramway::Form::Builder,
-          size: normalize_form_size(size),
-          form_object_class:,
-          remote_submit: options[:remote] || false
-        ), &)
+        form_for(object, *, **tramway_form_options(object, size, options)) do |form|
+          content = capture(form, &)
+          card ? content_tag(:div, content, class: 'tramway-form') : content
+        end
       end
 
       def tramway_table(size: :medium, **options, &)
@@ -110,6 +110,15 @@ module Tramway
       end
 
       private
+
+      def tramway_form_options(object, size, options)
+        options.merge(
+          builder: Tramway::Form::Builder,
+          size: normalize_form_size(size),
+          form_object_class: (object.class if object.is_a?(Tramway::BaseForm)),
+          remote_submit: options[:remote] || false
+        )
+      end
 
       def normalize_form_size(size)
         FORM_SIZES.include?(size) ? size : :medium

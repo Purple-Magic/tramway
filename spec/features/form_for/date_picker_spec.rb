@@ -35,5 +35,6 @@ feature 'Date and datetime pickers', :js, type: :feature do
   scenario 'renders the TimeMagic row layout with the label icon' do
     expect(page).to have_css '.tramway-form__field > .tramway-form__field-label .tramway-form__label-icon'
     expect(page).to have_css '.tramway-form__field > .tramway-form__control'
+    expect(page).to have_css '.tramway-form', count: 1
   end
 end

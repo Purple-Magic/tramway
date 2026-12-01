@@ -638,8 +638,7 @@ class AutoRefresh extends Controller {
 // Calendar-and-time popover driving a hidden form field. The trigger button
 // opens `popover` via the native `popovertarget` attribute (Escape,
 // outside-click, top-layer stacking and focus restoration come free from the
-// platform, the same way app/javascript/controllers/the navbar/menu controllers
-// uses it) — this controller owns only what the platform doesn't: building
+// platform, the same way a popover menu does) — this controller owns only what the platform doesn't: building
 // the calendar grid, keeping the hidden input + trigger label in sync with
 // the selected date/time, and the month/time navigation.
 const PICKER_MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -822,5 +821,17 @@ class DatetimePicker extends Controller {
     this.inputTarget.dispatchEvent(new Event("change", { bubbles: true }))
   }
 }
+
+// The form helpers render the picker markup themselves, so the controller registers itself when the host exposes its
+// Stimulus application as `window.Stimulus` (the Rails default); no manual `application.register` is needed.
+function registerDatetimePicker() {
+  const application = window.Stimulus
+  if (!application || application.router.modulesByIdentifier.has("tramway-datetime-picker")) return
+
+  application.register("tramway-datetime-picker", DatetimePicker)
+}
+
+registerDatetimePicker()
+document.addEventListener("DOMContentLoaded", registerDatetimePicker)
 
 export { TramwaySelect, UiCheckbox, Tooltip, Navbar, Collapsible, AutoRefresh, DatetimePicker }

@@ -1,7 +1,7 @@
 - url = @record.new_record? ? public_send(@entity.create_helper_method) : public_send(@entity.update_helper_method, @record.id)
 - method = @record.new_record? ? :post : :patch
 
-= tramway_form_for @record, local: true, url:, method: do |f|
+= tramway_form_for @record, local: true, url:, method:, card: false do |f|
   .tramway-form
     - if @record.errors.any?
       .tramway-form__error-summary{ role: 'alert' }

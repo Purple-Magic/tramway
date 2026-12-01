@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 5.0.0.2
+
+- `tramway_form_for` wraps its content in the `tramway-form` card itself (TimeMagic form layout), so host forms need no
+  extra markup. Opt out with `card: false`; forms with their own `class:`, `html: { class: }` or `horizontal:` are not
+  wrapped.
+- The `tramway-datetime-picker` controller registers itself when the host exposes `window.Stimulus`; no manual
+  `application.register` is needed (the installer still adds it).
 
 - `date_field` / `datetime_field` render the TimeMagic calendar popover (hidden field + `tramway-datetimepicker`), with
   a new `DatetimePicker` Stimulus controller (`tramway-datetime-picker`, registered by `tramway:install`). The native
