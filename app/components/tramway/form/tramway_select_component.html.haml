@@ -1,15 +1,20 @@
-.relative{ class: default_container_classes }
+%div{ class: default_container_classes }
   - if @label
-    = component('tramway/form/label', for: @for, class: 'mb-0') do
-      = @label
-  %div{ role: :combobox, data: tramway_select_hash, id: "#{@for}_tramway_select", class: tramway_select_classes }
-    - selected_items_classes = ['flex flex-row w-full', multiple ? 'flex-wrap gap-1 min-w-0' : 'flex-nowrap overflow-x-auto space-x-1'].join(' ')
-    .flex.flex-end.justify-between.gap-1{ data: dropdown_data, **dropdown_options }
-      %div{ class: selected_items_classes, data: { "tramway-select-target" => "showSelectedArea" } }
-      .flex.flex-col.justify-center.shrink-0
-        .caret-down.tramway-select__caret{ data: { "tramway-select-target" => "caretDown" } }
-          = component 'tramway/form/tramway_select/caret', size:, direction: :down
-        .caret-up.tramway-select__caret.hidden{ data: { "tramway-select-target" => "caretUp" } }
-          = component 'tramway/form/tramway_select/caret', size:, direction: :up
-  - if @hint.present?
-    %p{ class: form_hint_classes }= @hint
+    .tramway-form__field-label
+      - if @icon.present?
+        %span.tramway-form__label-icon{ aria: { hidden: true } }
+          %i{ class: @icon }
+      = component('tramway/form/label', for: @for) do
+        = @label
+  .tramway-form__control.relative
+    %div{ role: :combobox, data: tramway_select_hash, id: "#{@for}_tramway_select", class: tramway_select_classes }
+      - selected_items_classes = ['flex flex-row w-full', multiple ? 'flex-wrap gap-1 min-w-0' : 'flex-nowrap overflow-x-auto space-x-1'].join(' ')
+      .flex.flex-end.justify-between.gap-1{ data: dropdown_data, **dropdown_options }
+        %div{ class: selected_items_classes, data: { "tramway-select-target" => "showSelectedArea" } }
+        .flex.flex-col.justify-center.shrink-0
+          .caret-down.tramway-select__caret{ data: { "tramway-select-target" => "caretDown" } }
+            = component 'tramway/form/tramway_select/caret', size:, direction: :down
+          .caret-up.tramway-select__caret.hidden{ data: { "tramway-select-target" => "caretUp" } }
+            = component 'tramway/form/tramway_select/caret', size:, direction: :up
+    - if @hint.present?
+      %p{ class: form_hint_classes }= @hint

@@ -1675,7 +1675,22 @@ will render [this](https://play.tailwindcss.com/xho3LfjKkK)
 
 Use `size:` to control the input sizing (`:small`, `:medium`, or `:large`). The default is `:medium`, and supported inputs
 rendered within the form will use the same size value.
-Date and datetime fields open the browser's native picker when clicking anywhere in the input, not only the picker icon.
+`tramway_form_for` lays every field out like the TimeMagic form: a label column (with an optional icon) on the left and
+the control with its hint on the right (stacked on mobile), with a hairline between fields. Pass `icon:` with a Font
+Awesome class string to show an icon next to the label.
+
+`date_field` and `datetime_field` render the TimeMagic calendar popover instead of the browser's native picker (the form
+still submits `YYYY-MM-DD` / `YYYY-MM-DDTHH:MM` in the usual field). `datetime_field` adds an hour/minute row; the minute
+step defaults to 5 and can be changed with `step:`. It needs the `tramway-datetime-picker` Stimulus controller —
+`rails g tramway:install` registers it, or add it manually:
+
+```js
+import { DatetimePicker } from "@tramway/tramway"
+application.register('tramway-datetime-picker', DatetimePicker)
+```
+
+`check_box` renders a native checkbox with its text in one label (the TimeMagic look). Pass `check_label:` to show a
+separate caption in the label column and keep `label:` as the text next to the box.
 Use `hint:` on any field to render muted helper text below the input. The hint option is handled by Tramway and is not
 forwarded as an HTML attribute.
 

@@ -74,11 +74,11 @@ module Tramway
       end
 
       def date_field(attribute, **, &)
-        common_field(:date_field, :date_field, attribute, **, &)
+        common_field(:date_field, :hidden_field, attribute, **, &)
       end
 
       def datetime_field(attribute, **, &)
-        common_field(:datetime_field, :datetime_field, attribute, **, &)
+        common_field(:datetime_field, :hidden_field, attribute, **, &)
       end
 
       def time_field(attribute, **, &)
@@ -206,18 +206,16 @@ module Tramway
         options.merge!(horizontal: true) if @horizontal
         options.merge!(onchange: 'this.form.requestSubmit()') if @remote
 
-        {
-          attribute:,
-          label: label_build(attribute, options),
-          for: options[:id].presence || for_id(attribute),
-          hint: hint_option(options),
-          options: options,
-          size: form_size
-        }
+        { attribute:, label: label_build(attribute, options), for: options[:id].presence || for_id(attribute),
+          hint: hint_option(options), icon: icon_option(options), options: options, size: form_size }
       end
 
       def hint_option(options)
         options.delete(:hint) || options.delete('hint')
+      end
+
+      def icon_option(options)
+        options.delete(:icon) || options.delete('icon')
       end
 
       def label_build(attribute, options)

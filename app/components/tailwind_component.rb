@@ -12,6 +12,7 @@ class TailwindComponent < Tramway::BaseComponent
   option :label
   option :for
   option :hint, optional: true, default: -> {}
+  option :icon, optional: true
   option :size, default: -> { :medium }
 
   SIZE_MODIFIERS = {

@@ -30,33 +30,22 @@ feature 'Form For Base Test', :js, type: :feature do
     end
 
     scenario 'check checkbox' do
-      expect(page).to have_selector(
-        "input[type='checkbox'].hidden[data-ui--checkbox-target='input']",
-        visible: false
-      )
-      expect(page).to have_selector(
-        "button[type='button'][role='checkbox'][aria-checked='false'][data-state='unchecked']"
-      )
-      button = find("button[role='checkbox']")
-      expect(button[:class].split).to include(*expected_classes.fetch(:checkbox_input))
+      expect(page).to have_selector('label.tramway-form__check input[type="checkbox"]', visible: :all)
+      checkbox = find('input[type="checkbox"]', visible: :all)
+      expect(checkbox[:class].split).to include(*expected_classes.fetch(:checkbox_input))
     end
 
     scenario 'keeps unchecked checkbox visible' do
-      button = find("button[role='checkbox']")
+      checkbox = find('input[type="checkbox"]')
 
-      expect(button[:style]).to be_blank
-      expect(button[:class].split).to include('tramway-form__check-input')
-      expect(page).to have_selector("button[role='checkbox'] span.tramway-form__check-indicator[hidden]", visible: :all)
+      expect(checkbox[:style]).to be_blank
+      expect(checkbox).not_to be_checked
     end
 
     scenario 'toggle checkbox' do
-      find("button[role='checkbox']").click
+      find('input[type="checkbox"]').click
 
-      expect(page).to have_selector(
-        "button[role='checkbox'][aria-checked='true'][data-state='checked'].tramway-form__check-input"
-      )
-      expect(page).to have_selector("input[type='checkbox'][data-ui--checkbox-target='input']:checked", visible: false)
-      expect(page).to have_selector("button[role='checkbox'] span.tramway-form__check-indicator:not([hidden]) svg")
+      expect(page).to have_selector('input[type="checkbox"].tramway-form__check-input:checked')
     end
   end
 

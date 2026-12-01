@@ -89,7 +89,10 @@ TimeMagic ones (surface fill, `--tramway-radius-md`, 1px border, accent focus ri
 | text-like / date / time / number | `tramway-form__input` (`--sm`, `--lg` modifiers) |
 | select | `tramway-form__select` |
 | textarea | `tramway-form__textarea` |
-| checkbox | `tramway-form__check-input` inside `tramway-form__check` |
+| checkbox | native `input.tramway-form__check-input` inside `label.tramway-form__check` (text in `tramway-form__check-label`) |
+| date / datetime | `Tramway::Form::DatetimePickerComponent`: hidden field + `tramway-datetimepicker` popover |
+| field label | `.tramway-form__field-label` (optional `.tramway-form__label-icon` + label) |
+| control column | `.tramway-form__control` (input + hint/error) |
 | file | `tramway-form__file-button` |
 | label / hint / error | `tramway-form__label`, `tramway-form__hint`, `tramway-form__error` |
 | submit / cancel | a matched `tramway_button` pair inside `tramway-form__actions` |
@@ -99,6 +102,12 @@ the label on the left and the control with its hint/error on the right (stacked 
 exactly like the TimeMagic form. `tramway_form_for` fields get this automatically. For a hand-written form (plain
 `form_with`), wrap it in `.tramway-form`, one `.tramway-form__field` per control (a `.tramway-form__label` first), and
 put `tramway-form__input|select|textarea` on the tags, with the actions in `.tramway-form__actions`.
+
+Date and datetime fields are the TimeMagic picker, never the native browser widget: a hidden field carrying the real
+value (same name/id) plus a `tramway-form__input`-styled trigger that opens a calendar through the native Popover API
+(outside click, Escape and top-layer stacking come from the platform). `DatetimePicker` in `@tramway/tramway` builds the
+calendar, hour/minute selects, Today/Clear/Done and keeps the hidden field and the trigger text in sync. Register it as
+`tramway-datetime-picker` (the installer does). Do not build a second date picker.
 
 Rules:
 

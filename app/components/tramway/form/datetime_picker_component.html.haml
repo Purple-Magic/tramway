@@ -1,0 +1,49 @@
+%div{ class: default_container_classes }
+  - if @label
+    .tramway-form__field-label
+      - if @icon.present?
+        %span.tramway-form__label-icon{ aria: { hidden: true } }
+          %i{ class: @icon }
+      = component('tramway/form/label', for: @for) do
+        = @label
+  .tramway-form__control
+    .tramway-datetimepicker{ data: { controller: 'tramway-datetime-picker', tramway_datetime_picker_mode_value: mode, tramway_datetime_picker_step_value: step } }
+      = @input.call @attribute, **hidden_options
+      %button.tramway-datetimepicker__trigger.tramway-form__input{ type: 'button', popovertarget: popover_id, aria: { haspopup: 'dialog', expanded: 'false' },
+        data: { tramway_datetime_picker_target: 'trigger' } }
+        %i.fa.fa-calendar{ aria: { hidden: true } }
+        %span.tramway-datetimepicker__trigger-text{ data: { tramway_datetime_picker_target: 'display', placeholder: placeholder } }
+          = initial_display.presence || placeholder
+        %i.fa.fa-chevron-down.tramway-datetimepicker__trigger-caret{ aria: { hidden: true } }
+
+      %div.tramway-datetimepicker__popover{ id: popover_id, popover: 'auto', data: { tramway_datetime_picker_target: 'popover' } }
+        .tramway-datetimepicker__header
+          %button.tramway-button.tramway-button--ghost.tramway-button--sm.tramway-button--icon{ type: 'button', 'aria-label': t('tramway.pickers.previous_month'),
+            data: { tramway_datetime_picker_target: 'prev', action: 'click->tramway-datetime-picker#prevMonth' } }
+            %i.fa.fa-chevron-left{ aria: { hidden: true } }
+          %span.tramway-datetimepicker__month{ data: { tramway_datetime_picker_target: 'monthLabel' } }
+          %button.tramway-button.tramway-button--ghost.tramway-button--sm.tramway-button--icon{ type: 'button', 'aria-label': t('tramway.pickers.next_month'),
+            data: { tramway_datetime_picker_target: 'next', action: 'click->tramway-datetime-picker#nextMonth' } }
+            %i.fa.fa-chevron-right{ aria: { hidden: true } }
+
+        .tramway-datetimepicker__weekdays
+          - %w[Su Mo Tu We Th Fr Sa].each do |day|
+            %span= day
+
+        .tramway-datetimepicker__grid{ data: { tramway_datetime_picker_target: 'grid' } }
+
+        - if datetime_mode?
+          .tramway-datetimepicker__time
+            %span.tramway-datetimepicker__time-icon
+              %i.fa-solid.fa-clock{ aria: { hidden: true } }
+            %select.tramway-form__select.tramway-datetimepicker__time-select{ data: { tramway_datetime_picker_target: 'hour', action: 'change->tramway-datetime-picker#timeChanged' } }
+            %span.tramway-datetimepicker__time-sep :
+            %select.tramway-form__select.tramway-datetimepicker__time-select{ data: { tramway_datetime_picker_target: 'minute', action: 'change->tramway-datetime-picker#timeChanged' } }
+
+        .tramway-datetimepicker__footer
+          %button.tramway-datetimepicker__footer-link{ type: 'button', data: { action: 'click->tramway-datetime-picker#today' } }= t('tramway.pickers.today')
+          %button.tramway-datetimepicker__footer-link{ type: 'button', data: { action: 'click->tramway-datetime-picker#clear' } }= t('tramway.pickers.clear')
+          %button.tramway-button.tramway-button--primary.tramway-button--sm{ type: 'button', data: { action: 'click->tramway-datetime-picker#done' } }= t('tramway.pickers.done')
+
+    - if @hint.present?
+      %p{ class: form_hint_classes }= @hint

@@ -99,7 +99,7 @@ module Tramway
 
       def stimulus_controller_imports
         [
-          'import { Navbar, TramwaySelect, UiCheckbox, Tooltip, Collapsible } from "@tramway/tramway"'
+          'import { Navbar, TramwaySelect, UiCheckbox, Tooltip, Collapsible, DatetimePicker } from "@tramway/tramway"'
         ]
       end
 
@@ -109,7 +109,8 @@ module Tramway
           "application.register('tramway-select', TramwaySelect)",
           "application.register('ui--checkbox', UiCheckbox)",
           "application.register('tramway-tooltip', Tooltip)",
-          "application.register('tramway--collapsible', Collapsible)"
+          "application.register('tramway--collapsible', Collapsible)",
+          "application.register('tramway-datetime-picker', DatetimePicker)"
         ]
       end
 
@@ -303,7 +304,8 @@ module Tramway
           "application.register('table-row-preview'",
           "application.register('ui--checkbox'",
           "application.register('tramway-tooltip'",
-          "application.register('tramway--collapsible'"
+          "application.register('tramway--collapsible'",
+          "application.register('tramway-datetime-picker'"
         ]
       end
 

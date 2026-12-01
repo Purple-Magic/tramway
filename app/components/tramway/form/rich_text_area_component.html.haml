@@ -1,7 +1,12 @@
 %div{ class: default_container_classes }
   - if @label
-    = component('tramway/form/label', for: @for, class: 'mb-0') do
-      = @label
-  = @input.call @attribute, **rich_text_area_options
-  - if @hint.present?
-    %p{ class: form_hint_classes }= @hint
+    .tramway-form__field-label
+      - if @icon.present?
+        %span.tramway-form__label-icon{ aria: { hidden: true } }
+          %i{ class: @icon }
+      = component('tramway/form/label', for: @for) do
+        = @label
+  .tramway-form__control
+    = @input.call @attribute, **rich_text_area_options
+    - if @hint.present?
+      %p{ class: form_hint_classes }= @hint

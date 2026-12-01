@@ -1,9 +1,10 @@
 %div{ class: default_container_classes }
-  - if @label
-    - classes = file_button_classes
+  .tramway-form__control
+    - if @label
+      - classes = file_button_classes
 
-    %label{ for: @for, class: classes }
-      = @label
-  = @input
-  - if @hint.present?
-    %p{ class: form_hint_classes }= @hint
+      %label{ for: @for, class: classes }
+        = @label
+    = @input
+    - if @hint.present?
+      %p{ class: form_hint_classes }= @hint

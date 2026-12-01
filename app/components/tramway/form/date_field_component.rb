@@ -2,14 +2,10 @@
 
 module Tramway
   module Form
-    # Tailwind-styled date field
-    class DateFieldComponent < TailwindComponent
-      PICKER_ONCLICK = 'try { this.showPicker && this.showPicker() } catch (error) {}'
-
-      private
-
-      def picker_options(classes)
-        @options.merge(class: classes, onclick: [@options[:onclick], PICKER_ONCLICK].compact.join('; '))
+    # Date field: the TimeMagic calendar popover (see DatetimePickerComponent)
+    class DateFieldComponent < DatetimePickerComponent
+      def mode
+        :date
       end
     end
   end

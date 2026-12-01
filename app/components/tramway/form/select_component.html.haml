@@ -1,8 +1,13 @@
 %div{ class: default_container_classes }
   - if @label
-    = component('tramway/form/label', for: @for, class: 'mb-2') do
-      = @label
-  - classes = select_classes
-  = @input.call(@attribute, @collection, { selected: @value }, @options.merge(class: classes))
-  - if @hint.present?
-    %p{ class: form_hint_classes }= @hint
+    .tramway-form__field-label
+      - if @icon.present?
+        %span.tramway-form__label-icon{ aria: { hidden: true } }
+          %i{ class: @icon }
+      = component('tramway/form/label', for: @for) do
+        = @label
+  .tramway-form__control
+    - classes = select_classes
+    = @input.call(@attribute, @collection, { selected: @value }, @options.merge(class: classes))
+    - if @hint.present?
+      %p{ class: form_hint_classes }= @hint

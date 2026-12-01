@@ -1,5 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
-/* global console, fetch, setInterval, clearInterval, DOMParser */
+/* global console, fetch, setInterval, clearInterval, DOMParser, Event */
 
 class TramwaySelect extends Controller {
   static targets = ["dropdown", "showSelectedArea", "hiddenInput", "caretDown", "caretUp"]
@@ -635,4 +635,192 @@ class AutoRefresh extends Controller {
   }
 }
 
-export { TramwaySelect, UiCheckbox, Tooltip, Navbar, Collapsible, AutoRefresh }
+// Calendar-and-time popover driving a hidden form field. The trigger button
+// opens `popover` via the native `popovertarget` attribute (Escape,
+// outside-click, top-layer stacking and focus restoration come free from the
+// platform, the same way app/javascript/controllers/the navbar/menu controllers
+// uses it) — this controller owns only what the platform doesn't: building
+// the calendar grid, keeping the hidden input + trigger label in sync with
+// the selected date/time, and the month/time navigation.
+const PICKER_MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+const PICKER_MONTH_NAMES_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+class DatetimePicker extends Controller {
+  static targets = ["input", "trigger", "display", "popover", "monthLabel", "grid", "hour", "minute"]
+  static values = { mode: String, step: { type: Number, default: 5 } }
+
+  connect() {
+    this.selected = this.parseValue(this.inputTarget.value)
+    this.viewDate = this.selected ? new Date(this.selected) : new Date()
+    this.viewDate.setDate(1)
+
+    if (this.isDatetime) this.populateTimeSelects()
+    this.renderMonth()
+
+    this.popoverTarget.addEventListener("toggle", this.handleToggle)
+  }
+
+  disconnect() {
+    this.popoverTarget.removeEventListener("toggle", this.handleToggle)
+  }
+
+  get isDatetime() {
+    return this.modeValue === "datetime"
+  }
+
+  handleToggle = (event) => {
+    this.triggerTarget.setAttribute("aria-expanded", String(event.newState === "open"))
+    if (event.newState === "open") this.renderMonth()
+  }
+
+  parseValue(raw) {
+    if (!raw) return null
+
+    const [datePart, timePart] = raw.split("T")
+    const [year, month, day] = datePart.split("-").map(Number)
+    if (!year || !month || !day) return null
+
+    const date = new Date(year, month - 1, day)
+    if (timePart) {
+      const [hour, minute] = timePart.split(":").map(Number)
+      date.setHours(hour || 0, minute || 0)
+    }
+    return date
+  }
+
+  prevMonth() {
+    this.viewDate.setMonth(this.viewDate.getMonth() - 1)
+    this.renderMonth()
+  }
+
+  nextMonth() {
+    this.viewDate.setMonth(this.viewDate.getMonth() + 1)
+    this.renderMonth()
+  }
+
+  renderMonth() {
+    this.monthLabelTarget.textContent = `${PICKER_MONTH_NAMES[this.viewDate.getMonth()]} ${this.viewDate.getFullYear()}`
+
+    const firstWeekday = new Date(this.viewDate.getFullYear(), this.viewDate.getMonth(), 1).getDay()
+    const daysInMonth = new Date(this.viewDate.getFullYear(), this.viewDate.getMonth() + 1, 0).getDate()
+    const today = new Date()
+
+    const cells = []
+    for (let i = 0; i < firstWeekday; i++) cells.push(null)
+    for (let day = 1; day <= daysInMonth; day++) cells.push(day)
+
+    this.gridTarget.innerHTML = ""
+    cells.forEach((day) => {
+      if (day === null) {
+        this.gridTarget.appendChild(document.createElement("span"))
+        return
+      }
+
+      const cellDate = new Date(this.viewDate.getFullYear(), this.viewDate.getMonth(), day)
+      const button = document.createElement("button")
+      button.type = "button"
+      button.textContent = String(day)
+      button.className = "tramway-datetimepicker__day"
+      if (this.isSameDay(cellDate, today)) button.classList.add("tramway-datetimepicker__day--today")
+      if (this.selected && this.isSameDay(cellDate, this.selected)) button.classList.add("tramway-datetimepicker__day--selected")
+      button.addEventListener("click", () => this.selectDay(cellDate))
+      this.gridTarget.appendChild(button)
+    })
+  }
+
+  isSameDay(a, b) {
+    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate()
+  }
+
+  selectDay(date) {
+    if (this.selected) {
+      date.setHours(this.selected.getHours(), this.selected.getMinutes())
+    } else if (this.isDatetime) {
+      const now = new Date()
+      date.setHours(now.getHours(), this.roundToStep(now.getMinutes()))
+    }
+
+    this.selected = date
+    this.renderMonth()
+    this.syncTimeSelects()
+    this.commit()
+
+    if (!this.isDatetime) this.popoverTarget.hidePopover()
+  }
+
+  roundToStep(minutes) {
+    const step = this.stepValue || 5
+    return Math.round(minutes / step) * step % 60
+  }
+
+  populateTimeSelects() {
+    this.hourTarget.innerHTML = Array.from({ length: 24 }, (_, hour) =>
+      `<option value="${hour}">${String(hour).padStart(2, "0")}</option>`
+    ).join("")
+
+    const step = this.stepValue || 5
+    this.minuteTarget.innerHTML = Array.from({ length: Math.ceil(60 / step) }, (_, i) => {
+      const minute = i * step
+      return `<option value="${minute}">${String(minute).padStart(2, "0")}</option>`
+    }).join("")
+  }
+
+  syncTimeSelects() {
+    if (!this.isDatetime || !this.selected) return
+
+    this.hourTarget.value = String(this.selected.getHours())
+    this.minuteTarget.value = String(this.roundToStep(this.selected.getMinutes()))
+  }
+
+  timeChanged() {
+    if (!this.selected) this.selected = new Date(this.viewDate)
+    this.selected.setHours(Number(this.hourTarget.value), Number(this.minuteTarget.value))
+    this.commit()
+  }
+
+  today() {
+    const now = new Date()
+    if (this.isDatetime) now.setMinutes(this.roundToStep(now.getMinutes()))
+    this.selected = now
+    this.viewDate = new Date(now.getFullYear(), now.getMonth(), 1)
+    this.renderMonth()
+    this.syncTimeSelects()
+    this.commit()
+  }
+
+  clear() {
+    this.selected = null
+    this.inputTarget.value = ""
+    this.displayTarget.textContent = this.displayTarget.dataset.placeholder
+    this.renderMonth()
+    this.inputTarget.dispatchEvent(new Event("change", { bubbles: true }))
+    this.popoverTarget.hidePopover()
+  }
+
+  done() {
+    this.popoverTarget.hidePopover()
+  }
+
+  commit() {
+    if (!this.selected) return
+
+    const year = this.selected.getFullYear()
+    const month = String(this.selected.getMonth() + 1).padStart(2, "0")
+    const day = String(this.selected.getDate()).padStart(2, "0")
+    let value = `${year}-${month}-${day}`
+    let display = `${PICKER_MONTH_NAMES_SHORT[this.selected.getMonth()]} ${this.selected.getDate()}, ${year}`
+
+    if (this.isDatetime) {
+      const hour = String(this.selected.getHours()).padStart(2, "0")
+      const minute = String(this.selected.getMinutes()).padStart(2, "0")
+      value += `T${hour}:${minute}`
+      display += `, ${hour}:${minute}`
+    }
+
+    this.inputTarget.value = value
+    this.displayTarget.textContent = display
+    this.inputTarget.dispatchEvent(new Event("change", { bubbles: true }))
+  }
+}
+
+export { TramwaySelect, UiCheckbox, Tooltip, Navbar, Collapsible, AutoRefresh, DatetimePicker }

@@ -1,5 +1,13 @@
 en:
   tramway:
+    pickers:
+      select_date: "Select date"
+      select_date_time: "Select date and time"
+      previous_month: "Previous month"
+      next_month: "Next month"
+      today: "Today"
+      clear: "Clear"
+      done: "Done"
     pages:
       new:
         title: "Create %{model_name}"

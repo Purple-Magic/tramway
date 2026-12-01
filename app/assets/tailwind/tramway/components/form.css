@@ -51,12 +51,12 @@
     margin-bottom: 0;
   }
 
-  /* Inside a form card every field is a row: label on the left, control + hint/error on the right
-   * (stacked on mobile), rows separated by a hairline. Same layout as the TimeMagic form. */
+  /* Inside a form card every field is a row, exactly like the TimeMagic form: a label column (icon + label) and a
+   * control column (input + hint/error), stacked on mobile, rows separated by a hairline. */
   .tramway-form .tramway-form__field {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.375rem;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
     margin-bottom: 0;
     padding-block: 1rem;
     border-bottom: 1px solid var(--tramway-color-border);
@@ -77,20 +77,26 @@
 
   @media (min-width: 768px) {
     .tramway-form .tramway-form__field {
-      grid-template-columns: minmax(6rem, 9.5rem) minmax(0, 1fr);
-      column-gap: 1.5rem;
-      align-items: start;
+      grid-template-columns: 11rem 1fr;
+      gap: 0.5rem 2rem;
     }
+  }
 
-    .tramway-form .tramway-form__field > * {
-      grid-column: 2;
-    }
+  .tramway-form__field-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    min-width: 0;
+  }
 
-    .tramway-form .tramway-form__field > .tramway-form__label {
-      grid-column: 1;
-      grid-row: 1;
-      padding-top: 0.625rem;
-    }
+  .tramway-form__label-icon {
+    flex: none;
+    display: inline-flex;
+    justify-content: center;
+    width: 1rem;
+    margin-top: 0.125rem;
+    color: var(--tramway-color-text-muted);
+    font-size: 0.8125rem;
   }
 
   .tramway-form__label {
@@ -239,37 +245,26 @@
     cursor: not-allowed;
   }
 
-  /* --- Checkbox: native-looking box, accent fill and white check when checked --- */
+  /* --- Checkbox: a native input (appearance: none) with the accent fill and a white check; the box and its text
+   * share one <label>, in the control column --- */
   .tramway-form__check {
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-    margin-bottom: 1rem;
-  }
-
-  .tramway-form__check-row {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    width: fit-content;
+    cursor: pointer;
   }
 
   .tramway-form__check-input {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    appearance: none;
     flex: none;
     box-sizing: border-box;
     width: 1.125rem;
     height: 1.125rem;
-    min-width: 1.125rem;
-    min-height: 1.125rem;
     margin: 0;
-    padding: 0;
     border: 1px solid var(--tramway-color-border-strong);
     border-radius: var(--tramway-radius-sm);
     background-color: var(--tramway-color-bg);
-    color: var(--tramway-color-on-accent);
-    line-height: 1;
     transition:
       border-color var(--tramway-duration-fast) var(--tramway-ease-standard),
       background-color var(--tramway-duration-fast) var(--tramway-ease-standard);
@@ -278,54 +273,35 @@
   .tramway-form__check-input--sm {
     width: 1rem;
     height: 1rem;
-    min-width: 1rem;
-    min-height: 1rem;
   }
 
   .tramway-form__check-input--lg {
     width: 1.5rem;
     height: 1.5rem;
-    min-width: 1.5rem;
-    min-height: 1.5rem;
   }
 
-  .tramway-form__check-input[data-state='checked'] {
+  .tramway-form__check-input:checked {
     border-color: var(--tramway-color-accent);
     background-color: var(--tramway-color-accent);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Cpath d='m3.5 8.5 3 3 6-6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 0.75rem;
   }
 
-  .tramway-form__check-input:disabled,
-  .tramway-form__check-input[disabled] {
+  .tramway-form__check-input:focus-visible {
+    outline: 2px solid var(--tramway-color-accent);
+    outline-offset: 2px;
+  }
+
+  .tramway-form__check-input:disabled {
     opacity: 0.6;
-  }
-
-  .tramway-form__check-indicator {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 0.75rem;
-    height: 0.75rem;
-    pointer-events: none;
-  }
-
-  .tramway-form__check-indicator[hidden] {
-    display: none;
-  }
-
-  .tramway-form__check-icon {
-    width: 100%;
-    height: 100%;
-  }
-
-  .tramway-form__check.tramway-form__field--horizontal {
-    margin-bottom: 0;
+    cursor: not-allowed;
   }
 
   .tramway-form__check-label {
-    margin-bottom: 0;
     color: var(--tramway-color-text-secondary);
     font-size: var(--tramway-text-body-sm-size);
-    cursor: pointer;
   }
 
   /* --- File input: the visible label acts as the button --- */
@@ -405,5 +381,210 @@
 
   trix-toolbar .trix-button.trix-active {
     background-color: var(--tramway-color-accent-surface);
+  }
+
+  /* --- Date/time picker (Tramway::Form::DatetimePickerComponent) ---
+   * A `.tramway-form__input`-styled trigger button that opens a calendar (and,
+   * in datetime mode, an hour/minute row) via the native Popover API, the
+   * same mechanism as .tramway-popover-menu — top-layer stacking, outside-click,
+   * Escape and focus restoration come from the platform. Replaces bare
+   * date_field_tag/datetime_field_tag so every browser/OS renders the same
+   * picker instead of the inconsistent native widget.
+   * See app/assets/javascripts/tramway/tramway.js (DatetimePicker). */
+  .tramway-datetimepicker {
+    position: relative;
+  }
+
+  .tramway-datetimepicker__trigger {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .tramway-datetimepicker__trigger-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--tramway-color-text-primary);
+  }
+
+  .tramway-datetimepicker__trigger:has(+ [popover]:popover-open) {
+    border-color: var(--tramway-color-accent);
+  }
+
+  .tramway-datetimepicker__trigger-caret {
+    flex: none;
+    font-size: 0.6875rem;
+    color: var(--tramway-color-text-muted);
+  }
+
+  /* Entrance: scales out of the trigger it's anchored to (never the
+   * screen center), 180ms strong ease-out — a popover-tier duration, not a
+   * modal one. @starting-style + transition-behavior:allow-discrete makes
+   * the display:none -> block flip animatable on the native Popover API. */
+  .tramway-datetimepicker__popover {
+    position: fixed;
+    inset: 3.5rem 1rem auto auto;
+    margin: 0.25rem 0 0;
+    z-index: var(--tramway-z-dropdown);
+    width: 17.5rem;
+    padding: 0.875rem;
+    background-color: var(--tramway-color-surface-raised);
+    border: 1px solid var(--tramway-color-border-strong);
+    border-radius: var(--tramway-radius-md);
+    box-shadow: var(--tramway-shadow-raised);
+    transform-origin: top;
+    transition: opacity var(--tramway-duration-base) var(--tramway-ease-standard),
+      transform var(--tramway-duration-base) var(--tramway-ease-standard),
+      display var(--tramway-duration-base) allow-discrete;
+    transition-behavior: allow-discrete;
+  }
+
+  @supports (position-area: bottom) {
+    .tramway-datetimepicker__popover {
+      inset: auto;
+      position-area: bottom span-right;
+      position-try-fallbacks: flip-block;
+    }
+  }
+
+  .tramway-datetimepicker__popover:popover-open {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  @starting-style {
+    .tramway-datetimepicker__popover:popover-open {
+      opacity: 0;
+      transform: scale(0.96) translateY(-4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tramway-datetimepicker__popover {
+      transition: opacity var(--tramway-duration-base) var(--tramway-ease-standard),
+        display var(--tramway-duration-base) allow-discrete;
+      transform: none;
+    }
+
+    @starting-style {
+      .tramway-datetimepicker__popover:popover-open {
+        opacity: 0;
+        transform: none;
+      }
+    }
+  }
+
+  .tramway-datetimepicker__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.625rem;
+  }
+
+  .tramway-datetimepicker__month {
+    font-size: var(--tramway-text-label-size);
+    font-weight: 600;
+    color: var(--tramway-color-text-primary);
+  }
+
+  .tramway-datetimepicker__weekdays,
+  .tramway-datetimepicker__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.125rem;
+  }
+
+  .tramway-datetimepicker__weekdays span {
+    text-align: center;
+    font-size: var(--tramway-text-caption-size);
+    font-weight: 500;
+    color: var(--tramway-color-text-muted);
+    padding-block: 0.25rem;
+  }
+
+  .tramway-datetimepicker__day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--tramway-radius-sm);
+    font-size: var(--tramway-text-body-sm-size);
+    color: var(--tramway-color-text-secondary);
+    cursor: pointer;
+    transition: background-color var(--tramway-duration-fast) var(--tramway-ease-standard),
+      color var(--tramway-duration-fast) var(--tramway-ease-standard);
+  }
+
+  .tramway-datetimepicker__day:hover {
+    background-color: var(--tramway-color-surface);
+    color: var(--tramway-color-text-primary);
+  }
+
+  .tramway-datetimepicker__day--today {
+    color: var(--tramway-color-accent);
+    font-weight: 600;
+  }
+
+  .tramway-datetimepicker__day--selected,
+  .tramway-datetimepicker__day--selected:hover {
+    background-color: var(--tramway-color-accent);
+    color: var(--tramway-color-on-accent);
+    font-weight: 600;
+  }
+
+  .tramway-datetimepicker__time {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--tramway-color-border);
+  }
+
+  .tramway-datetimepicker__time-icon {
+    color: var(--tramway-color-text-muted);
+    font-size: 0.8125rem;
+    margin-right: 0.125rem;
+  }
+
+  .tramway-form__select.tramway-datetimepicker__time-select {
+    height: var(--tramway-control-height-sm);
+    padding-inline: 0.5rem 1.5rem;
+    background-position: right 0.375rem center;
+  }
+
+  .tramway-datetimepicker__time-sep {
+    color: var(--tramway-color-text-muted);
+    font-weight: 600;
+  }
+
+  .tramway-datetimepicker__footer {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--tramway-color-border);
+  }
+
+  .tramway-datetimepicker__footer-link {
+    font-size: var(--tramway-text-caption-size);
+    font-weight: 500;
+    color: var(--tramway-color-text-secondary);
+    cursor: pointer;
+    transition: color var(--tramway-duration-fast) var(--tramway-ease-standard);
+  }
+
+  .tramway-datetimepicker__footer-link:hover {
+    color: var(--tramway-color-text-primary);
+  }
+
+  .tramway-datetimepicker__footer .tramway-button {
+    margin-left: auto;
   }
 }

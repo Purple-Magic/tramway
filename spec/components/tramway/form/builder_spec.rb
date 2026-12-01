@@ -71,43 +71,26 @@ describe Tramway::Form::Builder, type: :view do
   end
 
   shared_examples 'checkbox field classes' do |expected_classes|
-    it 'renders checkbox with label and hidden input' do
-      expect(output).to have_selector "label.#{class_selector(expected_classes.fetch(:label))}"
-      expect(output).to have_selector 'input[type="checkbox"].hidden[data-ui--checkbox-target="input"]',
-                                      visible: false
-      expect(output).to have_selector '.tramway-form__check-row > button + label.tramway-form__check-label',
-                                      text: 'Permissions'
-      expect(output).to have_selector 'label[data-action="click->ui--checkbox#toggle"]'
+    it 'renders a native checkbox inside the shared check label, followed by its text' do
+      expect(output).to have_selector 'label.tramway-form__check input[type="checkbox"].tramway-form__check-input'
+      expect(output).to have_selector 'label.tramway-form__check > span.tramway-form__check-label', text: 'Permissions'
     end
 
-    it 'renders the checkbox label with the shared check label class and no inline styles' do
-      label = Capybara.string(output).find('button + label')
-
-      expect(label[:class].split).to include('tramway-form__label', 'tramway-form__check-label')
-      expect(label[:style]).to be_nil
+    it 'renders the hidden unchecked value' do
+      expect(output).to have_selector 'input[type="hidden"]', visible: false
     end
 
-    it 'renders shadcn-style checkbox button' do
-      button = Capybara.string(output).find('button[role="checkbox"]')
+    it 'does not use inline styles or the old button markup' do
+      checkbox = Capybara.string(output).find('input[type="checkbox"]')
 
-      expect(button[:type]).to eq 'button'
-      expect(button['aria-checked']).to eq 'false'
-      expect(button['data-state']).to eq 'unchecked'
+      expect(checkbox[:style]).to be_nil
+      expect(output).not_to have_selector 'button[role="checkbox"]'
     end
 
-    it 'renders the checkbox button without inline styles, sized and colored by the primitive class' do
-      button = Capybara.string(output).find('button[role="checkbox"]')
+    it 'styles the checkbox with the primitive classes' do
+      checkbox = Capybara.string(output).find('input[type="checkbox"]')
 
-      expect(button[:style]).to be_nil
-      expect(button[:class].split).to include('tramway-form__check-input')
-    end
-
-    it 'renders checkbox button styling and indicator' do
-      button = Capybara.string(output).find('button[role="checkbox"]')
-
-      expect(button[:class].split).to include(*expected_classes.fetch(:checkbox_input))
-      expect(output).to have_selector 'button span.tramway-form__check-indicator[hidden] svg.tramway-form__check-icon',
-                                      visible: :all
+      expect(checkbox[:class].split).to include(*expected_classes.fetch(:checkbox_input))
     end
   end
 
@@ -208,11 +191,17 @@ describe Tramway::Form::Builder, type: :view do
   describe '#date_field' do
     let(:output) { builder.date_field :remember_created_at }
 
-    context 'with the default classes' do
-      it_behaves_like 'form label and text input type classes',
-                      label: EXPECTED_FORM_CLASSES[:label],
-                      type: 'date',
-                      input: EXPECTED_FORM_CLASSES[:text_input]
+    it 'renders the TimeMagic calendar popover instead of the native date input' do
+      expect(output).to have_selector '.tramway-datetimepicker[data-controller="tramway-datetime-picker"]'
+      expect(output).to have_selector 'button.tramway-datetimepicker__trigger.tramway-form__input'
+      expect(output).to have_selector '.tramway-datetimepicker__popover[popover]', visible: :all
+      expect(output).not_to have_selector 'input[type="date"]'
+      expect(output).not_to have_selector '.tramway-datetimepicker__time', visible: :all
+    end
+
+    it 'keeps the form value in a hidden field with the usual name and id' do
+      expect(output).to have_selector 'input[type="hidden"][name$="[remember_created_at]"][id$="_remember_created_at"]',
+                                      visible: false
     end
 
     context 'with value from object' do
@@ -221,20 +210,8 @@ describe Tramway::Form::Builder, type: :view do
       before { resource.remember_created_at = value }
 
       it 'gets value from object' do
-        expect(output).to have_selector "input[value='#{value}']"
-      end
-    end
-
-    it 'opens the native calendar when clicking the input' do
-      expect(output).to have_selector "input[onclick*='showPicker']"
-    end
-
-    context 'with custom click handler' do
-      let(:output) { builder.date_field :remember_created_at, onclick: 'trackDateClick()' }
-
-      it 'preserves custom click behavior before opening the calendar' do
-        expect(output).to have_selector "input[onclick='trackDateClick(); " \
-                                        "try { this.showPicker && this.showPicker() } catch (error) {}']"
+        expect(output).to have_selector "input[type='hidden'][value='2024-01-15']", visible: false
+        expect(output).to have_selector '.tramway-datetimepicker__trigger-text', text: 'Jan 15, 2024'
       end
     end
   end
@@ -242,11 +219,9 @@ describe Tramway::Form::Builder, type: :view do
   describe '#datetime_field' do
     let(:output) { builder.datetime_field :remember_created_at }
 
-    context 'with the default classes' do
-      it_behaves_like 'form label and text input type classes',
-                      label: EXPECTED_FORM_CLASSES[:label],
-                      type: 'datetime-local',
-                      input: EXPECTED_FORM_CLASSES[:text_input]
+    it 'renders the calendar popover with the hour and minute selects' do
+      expect(output).to have_selector '.tramway-datetimepicker[data-tramway-datetime-picker-mode-value="datetime"]'
+      expect(output).to have_selector '.tramway-datetimepicker__time select', count: 2, visible: :all
     end
 
     context 'with value from options' do
@@ -254,12 +229,9 @@ describe Tramway::Form::Builder, type: :view do
       let(:output) { builder.datetime_field :remember_created_at, value: }
 
       it 'gets value from options' do
-        expect(output).to have_selector "input[value='#{value}']"
+        expect(output).to have_selector "input[type='hidden'][value='#{value}']", visible: false
+        expect(output).to have_selector '.tramway-datetimepicker__trigger-text', text: 'Jan 15, 2024, 13:30'
       end
-    end
-
-    it 'opens the native calendar when clicking the input' do
-      expect(output).to have_selector "input[onclick*='showPicker']"
     end
   end
 
@@ -401,8 +373,8 @@ describe Tramway::Form::Builder, type: :view do
       let(:form_options) { { size: :small } }
 
       it 'aligns a compact checkbox and label' do
-        expect(output).to have_selector 'button.tramway-form__check-input.tramway-form__check-input--sm'
-        expect(output).to have_selector 'button + label.tramway-form__check-label'
+        expect(output).to have_selector 'input.tramway-form__check-input.tramway-form__check-input--sm'
+        expect(output).to have_selector 'label.tramway-form__check .tramway-form__check-label'
       end
     end
 
@@ -410,8 +382,8 @@ describe Tramway::Form::Builder, type: :view do
       let(:form_options) { { size: :large } }
 
       it 'aligns a large checkbox and label' do
-        expect(output).to have_selector 'button.tramway-form__check-input.tramway-form__check-input--lg'
-        expect(output).to have_selector 'button + label.tramway-form__check-label'
+        expect(output).to have_selector 'input.tramway-form__check-input.tramway-form__check-input--lg'
+        expect(output).to have_selector 'label.tramway-form__check .tramway-form__check-label'
       end
     end
 
@@ -419,7 +391,7 @@ describe Tramway::Form::Builder, type: :view do
       let(:output) { builder.check_box :permissions, hint: 'Allow access to admin actions.' }
 
       it 'renders hint text below the checkbox row' do
-        expect(output).to have_selector '.tramway-form__check-row + p.tramway-form__hint',
+        expect(output).to have_selector '.tramway-form__control > label.tramway-form__check + p.tramway-form__hint',
                                         text: 'Allow access to admin actions.'
       end
 

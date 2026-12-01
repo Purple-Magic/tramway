@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- `date_field` / `datetime_field` render the TimeMagic calendar popover (hidden field + `tramway-datetimepicker`), with
+  a new `DatetimePicker` Stimulus controller (`tramway-datetime-picker`, registered by `tramway:install`). The native
+  browser date inputs are no longer used.
+- `check_box` is a native `appearance: none` checkbox in one label with its text, pixel-identical to TimeMagic. The
+  `ui--checkbox` button markup is gone (the `UiCheckbox` controller stays exported but is not needed).
+- `tramway_form_for` fields are `.tramway-form__field-label` + `.tramway-form__control` rows (TimeMagic layout, label
+  column 11rem); new `icon:` option adds a label icon, new `check_label:` option for checkboxes.
+
 ## 5.0.0.1
 
 - **`config.navbar`** (`title`, `icon`, `title_link`, `font_awesome_url`): sets the navbar brand in
