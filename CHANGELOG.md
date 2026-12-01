@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (branch `5.0.0.1`)
+## 5.0.0.1
 
 - **`config.navbar`** (`title`, `icon`, `title_link`, `font_awesome_url`): sets the navbar brand in
   `config/initializers/tramway.rb`. `icon` (Font Awesome 6 classes) replaces the first-letter tile. Explicit
