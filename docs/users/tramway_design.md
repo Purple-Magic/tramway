@@ -3,6 +3,8 @@
 Tramway renders its UI with the TimeMagic design system. Dark is the only look; there is no theme switch.
 (The `config.theme` option that earlier versions had was removed in 5.0.)
 
+See [tramway_design_system.md](tramway_design_system.md) for the design-system rules (layers, tokens, page header, forms, tables).
+
 ## Where it lives
 
 | What | File |

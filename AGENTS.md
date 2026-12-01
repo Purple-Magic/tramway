@@ -14,3 +14,4 @@ Further topic-specific instructions live under `.agents/`:
 - [.agents/infra-dependent-features.md](.agents/infra-dependent-features.md) — infra-dependent features must fail with clear, actionable errors.
 - [.agents/releases.md](.agents/releases.md) — how to create a GitHub release and format its description.
 - [.agents/plugin-fixes.md](.agents/plugin-fixes.md) — Tramway is a Rails plugin; fix bugs reported from a host app inside this gem, not in the consuming app.
+- [.agents/design-system.md](.agents/design-system.md) — UI rules: tokens, primitives, page header (primary action opposite the title).

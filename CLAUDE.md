@@ -10,3 +10,4 @@
 @.agents/infra-dependent-features.md
 @.agents/releases.md
 @.agents/plugin-fixes.md
+@.agents/design-system.md
