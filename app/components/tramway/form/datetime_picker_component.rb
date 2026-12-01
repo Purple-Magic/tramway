@@ -21,7 +21,7 @@ module Tramway
       end
 
       def hidden_options
-        options.except(:step, :class, :onclick, :placeholder, :horizontal, :label).merge(
+        options.except(:step, :class, :onclick, :placeholder, :horizontal, :label, :include_seconds).merge(
           id: @for,
           value: initial_value,
           data: (options[:data] || {}).merge(tramway_datetime_picker_target: 'input')
