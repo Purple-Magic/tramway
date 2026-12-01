@@ -11,6 +11,7 @@
   .tramway-pagination__link,
   .tramway-form__check-input,
   .tramway-form__file-button,
+  .tramway-form__select:not(:disabled),
   .tramway-select__option,
   .tramway-select__trigger {
     cursor: pointer;

@@ -10,6 +10,7 @@
   icons render out of the box. `tramway:install` adds the helper to the host layout and creates the initializer.
 - Forms use the TimeMagic row layout: label on the left, control and hint on the right, hairlines between fields, card
   limited to `--tramway-content-width-md`; hand-written forms can use the same `tramway-form__*` classes.
+- Selects show a pointer cursor (not-allowed when disabled), like in TimeMagic.
 - Form inputs match the TimeMagic design system exactly; page-header actions stay opposite the title on mobile.
 
 ## 5.0.0
