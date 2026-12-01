@@ -1,0 +1,349 @@
+/* Navbar / sidebar: item with icon, active state, collapsed tooltip, mobile menu. */
+
+@layer components {
+  .tramway-navbar {
+    background-color: var(--tramway-color-surface);
+    color: var(--tramway-color-text-primary);
+    font-family: var(--tramway-font-sans);
+  }
+
+  .tramway-navbar--bar {
+    border-color: var(--tramway-color-border);
+    box-shadow: var(--tramway-shadow-card);
+  }
+
+  .tramway-navbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    padding: 0.625rem 0;
+    border-radius: var(--tramway-radius-sm);
+    color: var(--tramway-color-text-primary);
+    text-decoration: none;
+  }
+
+  .tramway-navbar__brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--tramway-radius-sm);
+    background-color: var(--tramway-color-accent);
+    color: var(--tramway-color-on-accent);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  .tramway-navbar__title {
+    color: var(--tramway-color-text-primary);
+    font-size: var(--tramway-text-card-title-size);
+    font-weight: var(--tramway-text-card-title-weight);
+    white-space: nowrap;
+  }
+
+  .tramway-navbar__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--tramway-color-border);
+    border-radius: var(--tramway-radius-md);
+    color: var(--tramway-color-text-muted);
+    transition:
+      background-color var(--tramway-duration-fast) var(--tramway-ease-standard),
+      color var(--tramway-duration-fast) var(--tramway-ease-standard);
+  }
+
+  @media (hover: hover) {
+    .tramway-navbar__toggle:hover {
+      border-color: var(--tramway-color-border-strong);
+      color: var(--tramway-color-text-primary);
+    }
+  }
+
+  .tramway-navbar__collapse {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 1px solid var(--tramway-color-border);
+    border-radius: var(--tramway-radius-sm);
+    background: transparent;
+    color: var(--tramway-color-text-muted);
+    cursor: pointer;
+    transition:
+      border-color var(--tramway-duration-fast) var(--tramway-ease-standard),
+      color var(--tramway-duration-fast) var(--tramway-ease-standard);
+  }
+
+  .tramway-navbar__collapse:focus-visible {
+    outline: 2px solid var(--tramway-color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .tramway-navbar__collapse:hover {
+      border-color: var(--tramway-color-border-strong);
+    }
+  }
+
+  .tramway-navbar__mobile-menu {
+    border-color: var(--tramway-color-border);
+    background-color: var(--tramway-color-surface);
+    box-shadow: var(--tramway-shadow-raised);
+  }
+
+  .tramway-nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 2.625rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--tramway-radius-md);
+    background: transparent;
+    color: var(--tramway-color-text-secondary);
+    font-size: var(--tramway-text-body-sm-size);
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      background-color var(--tramway-duration-fast) var(--tramway-ease-standard),
+      color var(--tramway-duration-fast) var(--tramway-ease-standard);
+  }
+
+  @media (hover: hover) {
+    .tramway-nav-item:hover {
+      background-color: var(--tramway-color-surface-raised);
+      color: var(--tramway-color-text-primary);
+    }
+  }
+
+  .tramway-nav-item--active,
+  .tramway-nav-item[aria-current='page'] {
+    background-color: var(--tramway-color-accent-surface);
+    color: var(--tramway-color-accent-text);
+  }
+
+  .tramway-nav-item__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 1.0625rem;
+  }
+
+  .tramway-nav-item__icon > i {
+    font-size: inherit;
+    line-height: 1;
+  }
+
+  .tramway-nav-item__label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/*
+ * Vertical (sidebar) navbar shell. Intentionally outside any @layer so it also wins over the
+ * `md:w-72` / `md:pl-72` / `md:px-4` utilities the `tramway-navbar` Stimulus controller toggles
+ * and that host layouts carry. Sizes come from the `--tramway-shell-*` tokens (TimeMagic: 220px / 72px).
+ */
+@media (min-width: 768px) {
+  #desktop-navbar[data-direction='vertical'] {
+    width: var(--tramway-shell-sidebar-width);
+    transition: width var(--tramway-duration-base) var(--tramway-ease-standard);
+    padding: 0;
+    border-right: 1px solid var(--tramway-color-border);
+    box-shadow: none;
+  }
+
+  html[data-tramway-navbar-expanded='false'] #desktop-navbar[data-direction='vertical'] {
+    width: var(--tramway-shell-sidebar-width-collapsed);
+  }
+
+  #tramway-main-container {
+    padding-left: var(--tramway-shell-sidebar-width);
+  }
+
+  html[data-tramway-navbar-expanded='false'] #tramway-main-container {
+    padding-left: var(--tramway-shell-sidebar-width-collapsed);
+  }
+
+  /* Brand row: tile + name on the left, collapse button on the right */
+  #desktop-navbar-header {
+    flex: none;
+    padding: 1.125rem 1rem;
+  }
+
+  html[data-tramway-navbar-expanded='false'] #desktop-navbar-header {
+    justify-content: center;
+    padding-inline: 0;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  html[data-tramway-navbar-expanded='false'] #desktop-navbar-header .tramway-navbar__title {
+    display: none;
+  }
+
+  .tramway-navbar__brand {
+    padding: 0;
+  }
+
+  /* Nav groups: 16px/12px padding, 24px between the two lists, 4px between items */
+  #desktop-navbar-content {
+    padding: 1rem 0.75rem;
+    gap: 1.5rem;
+  }
+
+  .tramway-navbar-desktop-vertical-list {
+    margin-top: 0;
+    gap: 0.25rem;
+  }
+
+  .tramway-navbar-desktop-vertical-list + .tramway-navbar-desktop-vertical-list {
+    padding-top: 1.625rem;
+  }
+
+  .tramway-navbar-desktop-vertical-list > li {
+    width: 100%;
+  }
+
+  html[data-tramway-navbar-expanded='false'] #desktop-navbar-content .tramway-navbar-item {
+    display: flex;
+    width: 2.625rem;
+    margin-inline: auto;
+    padding-inline: 0;
+    gap: 0;
+    justify-content: center;
+  }
+
+  /* Collapse button sits in the brand row; when collapsed it is an invisible overlay on the brand tile */
+  #desktop-navbar-toggle-wrapper {
+    position: absolute;
+    top: 1.125rem;
+    right: 1rem;
+    z-index: 1;
+    width: auto;
+    margin: 0;
+  }
+
+  html[data-tramway-navbar-expanded='false'] #desktop-navbar-toggle-wrapper {
+    right: auto;
+    left: calc((var(--tramway-shell-sidebar-width-collapsed) - 1.75rem) / 2);
+    top: 1.125rem;
+  }
+
+  html[data-tramway-navbar-expanded='false'] .tramway-navbar__collapse {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-color: transparent;
+    color: transparent;
+  }
+}
+
+/* Collapsed-sidebar tooltip bubble (positioned by the `tramway-navbar` controller) */
+.tramway-tooltip-bubble {
+  position: fixed;
+  z-index: var(--tramway-z-toast);
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--tramway-color-border-strong);
+  border-radius: var(--tramway-radius-sm);
+  background-color: var(--tramway-color-surface-raised);
+  box-shadow: var(--tramway-shadow-raised);
+  color: var(--tramway-color-text-primary);
+  font-size: var(--tramway-text-caption-size);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%);
+  transition: opacity var(--tramway-duration-fast) var(--tramway-ease-standard);
+}
+
+.tramway-tooltip-bubble[data-visible='true'] {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Phone top bar: 56px, surface, bottom border (TimeMagic mobile header) */
+@media (max-width: 767.98px) {
+  #desktop-navbar {
+    height: calc(var(--tramway-shell-mobile-header-height) + 1px); /* +1px border: content area is exactly 56px */
+    padding-block: 0;
+    background-color: var(--tramway-color-surface);
+    border-bottom: 1px solid var(--tramway-color-border);
+    box-shadow: none;
+  }
+
+  /* Bar content is vertically centred in the 56px bar (burger and title share one centre line) */
+  #desktop-navbar > .tramway-navbar--bar {
+    height: 100%;
+    padding-block: 0;
+    align-items: center;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  /* 8px gap on the left, top and bottom: the burger sits in a 40px square inside the 56px bar */
+  #desktop-navbar {
+    padding-inline: 0;
+  }
+
+  #desktop-navbar > .tramway-navbar--bar {
+    padding-inline: 0.5rem;
+  }
+
+  .tramway-navbar__toggle {
+    width: 2.5rem;
+    height: 2.5rem;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+  }
+
+  /* Drawn with CSS (not a text glyph) so its centre is exactly the button's centre */
+  .tramway-navbar__burger {
+    display: block;
+    width: 1.125rem;
+    height: 0.75rem;
+    background:
+      linear-gradient(currentColor, currentColor) top / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) bottom / 100% 2px no-repeat;
+  }
+
+  /* Full-screen menu: large, easy-to-tap rows (48px+) */
+  #mobile-menu li > form {
+    display: block;
+    width: 100%;
+  }
+
+  #mobile-menu .tramway-nav-item {
+    display: flex;
+    width: 100%;
+    min-height: 3rem;
+    padding-inline: 1rem;
+    gap: 1rem;
+    font-size: 1.0625rem;
+  }
+
+  #mobile-menu .tramway-nav-item__icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 1.25rem;
+  }
+}

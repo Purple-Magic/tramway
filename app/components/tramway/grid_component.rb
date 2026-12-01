@@ -12,12 +12,10 @@ module Tramway
     option :options, optional: true, default: -> { {} }
 
     def grid_classes
-      theme_classes(
-        classic: [
-          'relative overflow-auto rounded-xl bg-zinc-950 shadow-inner',
-          options[:class]
-        ].compact.join(' ')
-      )
+      [
+        'tramway-grid',
+        options[:class]
+      ].compact.join(' ')
     end
 
     def grid_shell_style
@@ -51,8 +49,7 @@ module Tramway
     end
 
     def grid_separator_classes(axis)
-      base = axis == :horizontal ? 'absolute left-0 right-0 h-px' : 'absolute top-0 bottom-0 w-px'
-      "#{base} bg-zinc-800"
+      "tramway-grid__separator tramway-grid__separator--#{axis}"
     end
 
     def grid_separator_style(axis, index)

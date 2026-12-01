@@ -19,7 +19,7 @@ describe Tramway::Nav::Item::LinkComponent, type: :component do
   it 'renders link with an icon' do
     render_inline(described_class.new(href: '/test_page', icon: 'fa fa-users')) { 'Sign In' }
 
-    expect(page).to have_css 'a i.fa.fa-users[aria-hidden]'
+    expect(page).to have_css 'a span.tramway-nav-item__icon[aria-hidden] i.fa.fa-users'
     expect(page).to have_css 'a span.tramway-navbar-item-label', text: 'Sign In'
   end
 

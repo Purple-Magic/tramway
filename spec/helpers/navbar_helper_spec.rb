@@ -161,7 +161,7 @@ describe Tramway::Helpers::NavbarHelper, type: :view do
       end
 
       it 'renders the icon and accessible label for the item' do
-        expect(fragment).to have_css "a[href='/users'] i.fa.fa-users[aria-hidden]"
+        expect(fragment).to have_css "a[href='/users'] span.tramway-nav-item__icon[aria-hidden] i.fa.fa-users"
         expect(fragment).to have_css "a[href='/users'][aria-label='Users'][title='Users']"
       end
     end
