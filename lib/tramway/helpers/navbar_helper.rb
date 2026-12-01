@@ -18,6 +18,14 @@ module Tramway
         render_navbar_component(options)
       end
 
+      # Links Font Awesome 6 (configurable via `config.navbar.font_awesome_url`; blank disables it)
+      def tramway_font_awesome_stylesheet
+        url = Tramway.config.navbar.font_awesome_url.presence
+        return unless url
+
+        stylesheet_link_tag url, 'data-turbo-track': 'reload'
+      end
+
       private
 
       def initialize_navbar(with_entities:)

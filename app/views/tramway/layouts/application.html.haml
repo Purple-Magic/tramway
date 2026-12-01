@@ -1,6 +1,6 @@
 %html
   %head
-    %title= content_for(:title) || "Tramway"
+    %title= content_for(:title).presence || Tramway.config.navbar.title.presence || 'Tramway'
     %meta{name: "viewport", content: "width=device-width,initial-scale=1"}
     %meta{name: "apple-mobile-web-app-capable", content: "yes"}
     %meta{name: "mobile-web-app-capable", content: "yes"}
@@ -15,12 +15,13 @@
 
     = stylesheet_link_tag "tailwind", "data-turbo-track": "reload"
     = stylesheet_link_tag "font-awesome", "data-turbo-track": "reload"
+    = tramway_font_awesome_stylesheet
     = stylesheet_link_tag "trix", "data-turbo-track": "reload"
     = javascript_include_tag "trix", "data-turbo-track": "reload", defer: true
     = javascript_importmap_tags
 
   %body.tramway-body
-    = tramway_navbar title: 'Tramway'
+    = tramway_navbar title: Tramway.config.navbar.title.presence || 'Tramway'
 
     = tramway_main_container id: 'tramway-main-container', class: 'md:pl-72 transition-[padding-left] duration-300 ease-in-out-strong motion-reduce:duration-0' do
       - if flash.any?

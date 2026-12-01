@@ -497,6 +497,7 @@ RSpec.describe Tramway::Generators::InstallGenerator do
         expect(content).to include('= stylesheet_link_tag "trix", "data-turbo-track": "reload"')
         expect(content).to include('= javascript_include_tag "trix", "data-turbo-track": "reload", defer: true')
         expect(content).to include('= stylesheet_link_tag "font-awesome", "data-turbo-track": "reload"')
+        expect(content).to include('= tramway_font_awesome_stylesheet')
         expect(content.index('stylesheet_link_tag "trix"')).to be < content.index('%body')
       end
 
@@ -642,6 +643,27 @@ RSpec.describe Tramway::Generators::InstallGenerator do
       second_run = File.read(agents_path)
 
       expect(second_run).to eq(first_run)
+    end
+  end
+
+  describe 'config/initializers/tramway.rb' do
+    let(:initializer_path) { File.join(destination_root, 'config/initializers/tramway.rb') }
+
+    it 'creates the initializer with a commented config.navbar example' do
+      run_generator
+
+      content = File.read(initializer_path)
+      expect(content).to include('Tramway.configure do |config|')
+      expect(content).to include('# config.navbar = {')
+    end
+
+    it 'does not overwrite an existing initializer' do
+      FileUtils.mkdir_p(File.dirname(initializer_path))
+      File.write(initializer_path, "# mine\n")
+
+      run_generator
+
+      expect(File.read(initializer_path)).to eq("# mine\n")
     end
   end
 end

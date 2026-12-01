@@ -124,4 +124,35 @@ describe Tramway::NavbarComponent, type: :component do
       expect(page).to have_css 'nav'
     end
   end
+
+  context 'with brand configuration' do
+    after { Tramway.config.navbar = {} }
+
+    it 'renders the first letter of the title by default' do
+      render_inline(described_class.new(title: 'Purple Magic'))
+
+      expect(page).to have_css '.tramway-navbar__brand-icon', text: 'P'
+      expect(page).not_to have_css '.tramway-navbar__brand-icon i'
+    end
+
+    it 'renders the configured icon instead of the letter' do
+      Tramway.config.navbar = { title: 'Зона свободы', icon: 'fa-solid fa-heart', title_link: '/home' }
+
+      render_inline(described_class.new)
+
+      expect(page).to have_css '.tramway-navbar__brand-icon i.fa-solid.fa-heart[aria-hidden]'
+      expect(page).not_to have_css '.tramway-navbar__brand-icon', text: 'З'
+      expect(page).to have_css "a.tramway-navbar__brand[href='/home']", text: 'Зона свободы'
+    end
+
+    it 'prefers explicit options over the configuration' do
+      Tramway.config.navbar = { title: 'Зона свободы', icon: 'fa-solid fa-heart', title_link: '/home' }
+
+      render_inline(described_class.new(title: 'Other', icon: 'fa-solid fa-star', title_link: '/other'))
+
+      expect(page).to have_css "a.tramway-navbar__brand[href='/other']", text: 'Other'
+      expect(page).to have_css '.tramway-navbar__brand-icon i.fa-star'
+      expect(page).not_to have_css 'i.fa-heart'
+    end
+  end
 end

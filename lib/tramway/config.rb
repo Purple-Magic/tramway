@@ -3,6 +3,7 @@
 require 'anyway'
 require 'singleton'
 require 'tramway/configs/entity'
+require 'tramway/configs/navbar'
 require 'tramway/configs/plugins'
 
 module Tramway
@@ -14,7 +15,8 @@ module Tramway
     attr_config(
       entities: [],
       application_controller: 'ActionController::Base',
-      plugins: []
+      plugins: [],
+      navbar: {}
     )
 
     def entities=(collection)
@@ -23,6 +25,15 @@ module Tramway
 
         Tramway::Configs::Entity.new(**entity_options)
       end)
+    end
+
+    def navbar=(options)
+      super(options.is_a?(Tramway::Configs::Navbar) ? options : Tramway::Configs::Navbar.new(**options.to_h.symbolize_keys))
+    end
+
+    def navbar
+      value = super
+      value.is_a?(Tramway::Configs::Navbar) ? value : Tramway::Configs::Navbar.new(**value.to_h.symbolize_keys)
     end
 
     def plugins=(names)

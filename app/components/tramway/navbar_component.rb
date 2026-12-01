@@ -31,7 +31,12 @@ module Tramway
     ].freeze
 
     def initialize(**options)
-      @title = { text: options[:title], link: options[:title_link] || '/' }
+      navbar_config = Tramway.config.navbar
+      @title = {
+        text: options.fetch(:title) { navbar_config.title },
+        link: options[:title_link] || navbar_config.title_link || '/'
+      }
+      @icon = options.fetch(:icon) { navbar_config.icon }.presence
       @left_items = options[:left_items]
       @right_items = options[:right_items]
       @direction = options[:direction].presence&.to_sym || :vertical
@@ -44,6 +49,8 @@ module Tramway
 
       classes.join(' ')
     end
+
+    attr_reader :icon
 
     def brand_initial
       @title[:text].to_s.strip[0].to_s.upcase

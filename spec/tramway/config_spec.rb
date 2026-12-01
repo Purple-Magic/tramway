@@ -74,4 +74,25 @@ describe Tramway::Config do
       end
     end
   end
+
+  describe '#navbar' do
+    after { config.navbar = {} }
+
+    it 'is empty by default, with Font Awesome 6 enabled' do
+      config.navbar = {}
+
+      expect(config.navbar).to be_a(Tramway::Configs::Navbar)
+      expect(config.navbar.title).to be_nil
+      expect(config.navbar.icon).to be_nil
+      expect(config.navbar.font_awesome_url).to eq(Tramway::Configs::Navbar::DEFAULT_FONT_AWESOME_URL)
+    end
+
+    it 'stores the configured brand' do
+      config.navbar = { title: 'Зона свободы', icon: 'fa-solid fa-heart', title_link: '/home' }
+
+      expect(config.navbar.title).to eq('Зона свободы')
+      expect(config.navbar.icon).to eq('fa-solid fa-heart')
+      expect(config.navbar.title_link).to eq('/home')
+    end
+  end
 end

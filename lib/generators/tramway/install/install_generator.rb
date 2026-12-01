@@ -113,6 +113,24 @@ module Tramway
         ]
       end
 
+      def initializer_content
+        <<~RUBY
+          # frozen_string_literal: true
+
+          Tramway.configure do |config|
+            # config.entities = [:user]
+
+            # Navbar brand. Every key is optional.
+            # config.navbar = {
+            #   title: 'My App',                  # brand title (default: 'Tramway')
+            #   icon: 'fa-solid fa-heart',        # Font Awesome 6 classes shown instead of the title's first letter
+            #   title_link: '/',                  # where the brand links to (default: '/')
+            #   font_awesome_url: '...'           # Font Awesome 6 stylesheet (default: cdnjs; '' disables it)
+            # }
+          end
+        RUBY
+      end
+
       def agents_file_path
         @agents_file_path ||= File.join(destination_root, 'AGENTS.md')
       end
@@ -345,6 +363,13 @@ module Tramway
 
           File.write(agents_file_path, updated, mode: 'w:UTF-8')
         end
+      end
+
+      def ensure_initializer
+        path = File.join(destination_root, 'config/initializers/tramway.rb')
+        return if File.exist?(path)
+
+        create_file path, initializer_content
       end
 
       def ensure_dependencies
