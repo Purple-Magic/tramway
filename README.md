@@ -569,6 +569,25 @@ class UserDecorator < Tramway::BaseDecorator
 end
 ```
 
+#### Add buttons to the index page header
+
+Define an `index_header_actions` lambda on the decorator to render buttons on the right side of the header, opposite
+the title (for example `New` when the create page is handled by your own controller):
+
+```ruby
+class EventDecorator < Tramway::BaseDecorator
+  class << self
+    def index_header_actions
+      lambda do |_collection|
+        tramway_button text: 'New', type: :primary, path: Rails.application.routes.url_helpers.new_event_path
+      end
+    end
+  end
+end
+```
+
+Use `index_header_content` (below) only for content that belongs under the header.
+
 #### Add header content to index pages
 
 You can inject custom content above an entity's index table by defining an

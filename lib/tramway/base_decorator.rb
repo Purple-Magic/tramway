@@ -65,6 +65,11 @@ module Tramway
         nil
       end
 
+      # Lambda rendering extra buttons on the right side of the index page header, opposite the title
+      def index_header_actions
+        nil
+      end
+
       def table_headers(entity: nil, model_class: nil)
         headers = index_attributes.map do |attribute|
           (model_class || entity.model_class).human_attribute_name(attribute)

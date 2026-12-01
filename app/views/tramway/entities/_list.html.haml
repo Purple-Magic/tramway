@@ -15,6 +15,8 @@
         = tramway_button text: t('tramway.actions.new'),
           path: Tramway::Engine.routes.url_helpers.public_send(@entity.routes.new),
           type: :primary
+      - if decorator.constantize.index_header_actions.present?
+        = decorator.constantize.index_header_actions.call(@entities)
 
   - if decorator.constantize.index_header_content.present?
     .mt-4
