@@ -15,6 +15,7 @@
 
   @media (min-width: 768px) {
     .tramway-form {
+      max-width: var(--tramway-content-width-md);
       padding: 1.5rem 1.75rem;
     }
   }
@@ -48,6 +49,48 @@
 
   .tramway-form__field--horizontal {
     margin-bottom: 0;
+  }
+
+  /* Inside a form card every field is a row: label on the left, control + hint/error on the right
+   * (stacked on mobile), rows separated by a hairline. Same layout as the TimeMagic form. */
+  .tramway-form .tramway-form__field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.375rem;
+    margin-bottom: 0;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--tramway-color-border);
+  }
+
+  .tramway-form .tramway-form__field:first-child {
+    padding-top: 0;
+  }
+
+  .tramway-form .tramway-form__field:last-child,
+  .tramway-form .tramway-form__field:has(+ .tramway-form__actions) {
+    border-bottom: none;
+  }
+
+  .tramway-form .tramway-form__field:has(+ .tramway-form__actions) {
+    padding-bottom: 0;
+  }
+
+  @media (min-width: 768px) {
+    .tramway-form .tramway-form__field {
+      grid-template-columns: minmax(6rem, 9.5rem) minmax(0, 1fr);
+      column-gap: 1.5rem;
+      align-items: start;
+    }
+
+    .tramway-form .tramway-form__field > * {
+      grid-column: 2;
+    }
+
+    .tramway-form .tramway-form__field > .tramway-form__label {
+      grid-column: 1;
+      grid-row: 1;
+      padding-top: 0.625rem;
+    }
   }
 
   .tramway-form__label {

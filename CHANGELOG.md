@@ -8,6 +8,8 @@
 - Tramway's layout no longer hardcodes the title; it uses `config.navbar.title` (fallback `'Tramway'`).
 - Font Awesome 6 is linked by Tramway's layout (`tramway_font_awesome_stylesheet`), so `fa-solid ...` entity and brand
   icons render out of the box. `tramway:install` adds the helper to the host layout and creates the initializer.
+- Forms use the TimeMagic row layout: label on the left, control and hint on the right, hairlines between fields, card
+  limited to `--tramway-content-width-md`; hand-written forms can use the same `tramway-form__*` classes.
 - Form inputs match the TimeMagic design system exactly; page-header actions stay opposite the title on mobile.
 
 ## 5.0.0

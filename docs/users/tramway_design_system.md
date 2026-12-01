@@ -94,6 +94,12 @@ TimeMagic ones (surface fill, `--tramway-radius-md`, 1px border, accent focus ri
 | label / hint / error | `tramway-form__label`, `tramway-form__hint`, `tramway-form__error` |
 | submit / cancel | a matched `tramway_button` pair inside `tramway-form__actions` |
 
+Layout: inside a `.tramway-form` card (max width `--tramway-content-width-md`) each `.tramway-form__field` is a row,
+the label on the left and the control with its hint/error on the right (stacked on mobile), rows separated by a hairline,
+exactly like the TimeMagic form. `tramway_form_for` fields get this automatically. For a hand-written form (plain
+`form_with`), wrap it in `.tramway-form`, one `.tramway-form__field` per control (a `.tramway-form__label` first), and
+put `tramway-form__input|select|textarea` on the tags, with the actions in `.tramway-form__actions`.
+
 Rules:
 
 - Never hand-roll a differently styled input; extend the primitive instead.
