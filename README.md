@@ -1099,6 +1099,9 @@ nav.left do
 end
 ```
 
+Icons are Font Awesome 6 classes (`fa-solid fa-users`); Tramway links the stylesheet for you, see
+[Navbar brand](#navbar-brand). The brand icon of the navbar is configured the same way, in the initializer.
+
 Icons are optional — items without one just render as plain text links. When the vertical sidebar is collapsed on
 desktop, items rendered with an `icon:` stay visible and clickable as icon-only links (their text label is hidden
 but still available to screen readers via the item's `aria-label`); items without an icon have nothing to show once
@@ -1914,6 +1917,31 @@ Tramway.configure do |config|
   config.application_controller = 'Admin::ApplicationController'
 end
 ```
+
+### Navbar brand
+
+By default the top-left brand of the navbar is a square with the first letter of the title. Set the brand in the
+initializer instead of overriding CSS or copying Tramway's layout:
+
+```ruby
+Tramway.configure do |config|
+  config.navbar = {
+    title: 'Зона свободы',        # brand title (default: 'Tramway' in Tramway's own layout)
+    icon: 'fa-solid fa-heart',    # Font Awesome 6 classes shown instead of the first letter (default: the letter)
+    title_link: '/'               # where the brand links to (default: '/')
+  }
+end
+```
+
+`config.navbar` is also the default for `tramway_navbar` in your own layout; explicit
+`tramway_navbar title:/icon:/title_link:` options win over it. `bin/rails g tramway:install` creates
+`config/initializers/tramway.rb` with this example commented out.
+
+**Font Awesome 6.** Entity icons and `nav.item icon:` use Font Awesome 6 classes (`fa-solid fa-newspaper`), while the
+gem bundles only Font Awesome 4.7. Tramway's layout therefore also links the Font Awesome 6 stylesheet from
+`config.navbar.font_awesome_url` (default: cdnjs, version 6.5.2; set it to your own URL, or `''` to turn it off).
+In your own layout add `= tramway_font_awesome_stylesheet` after the `font-awesome` stylesheet tag — the installer does
+this for you.
 
 ## Plugins
 

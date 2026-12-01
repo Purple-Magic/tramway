@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased (branch `5.0.0.1`)
+
+- **`config.navbar`** (`title`, `icon`, `title_link`, `font_awesome_url`): sets the navbar brand in
+  `config/initializers/tramway.rb`. `icon` (Font Awesome 6 classes) replaces the first-letter tile. Explicit
+  `tramway_navbar title:/icon:/title_link:` options take priority.
+- Tramway's layout no longer hardcodes the title; it uses `config.navbar.title` (fallback `'Tramway'`).
+- Font Awesome 6 is linked by Tramway's layout (`tramway_font_awesome_stylesheet`), so `fa-solid ...` entity and brand
+  icons render out of the box. `tramway:install` adds the helper to the host layout and creates the initializer.
+- Form inputs match the TimeMagic design system exactly; page-header actions stay opposite the title on mobile.
+
 ## 5.0.0
 
 ### Breaking (visual)
