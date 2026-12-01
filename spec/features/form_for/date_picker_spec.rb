@@ -51,4 +51,18 @@ feature 'Date and datetime pickers', :js, type: :feature do
     expect(style['width']).to eq '18px'
     expect(style['background']).not_to eq 'rgba(0, 0, 0, 0)'
   end
+
+  scenario 'shows a pointer cursor on a checkbox and on the label right after it' do
+    cursors = page.evaluate_script(<<~JS)
+      (() => {
+        const box = document.getElementById('legacy_flag');
+        const label = document.createElement('label');
+        label.textContent = 'text';
+        box.after(label);
+        return [getComputedStyle(box).cursor, getComputedStyle(label).cursor];
+      })()
+    JS
+
+    expect(cursors).to eq %w[pointer pointer]
+  end
 end

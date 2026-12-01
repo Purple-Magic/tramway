@@ -305,6 +305,16 @@
     cursor: not-allowed;
   }
 
+  /* The text of a checkbox is clickable too: a label right after a checkbox, or wrapping one, shows a pointer. */
+  .tramway-form input[type='checkbox'] + label,
+  .tramway-form label:has(input[type='checkbox']) {
+    cursor: pointer;
+  }
+
+  .tramway-form input[type='checkbox']:disabled + label {
+    cursor: not-allowed;
+  }
+
   .tramway-form__check-label {
     color: var(--tramway-color-text-secondary);
     font-size: var(--tramway-text-body-sm-size);
