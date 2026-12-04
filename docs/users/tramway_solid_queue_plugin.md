@@ -16,6 +16,11 @@ through `perform_later`/`ActiveJob`. Jobs inserted directly into the `solid_queu
 (for example, by hand in a console or a script) will error on retry, since SolidQueue needs it to reset execution
 counters.
 
+## Queue details
+
+Each queue name on the Queues tab links to a page listing that queue's unfinished jobs (ready and scheduled), with a
+button to delete any of them from the queue.
+
 ## Pausing a queue
 
 Pausing a queue stops new jobs on it from being picked up for execution; it does not remove or affect jobs already

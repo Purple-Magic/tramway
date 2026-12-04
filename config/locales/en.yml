@@ -79,6 +79,8 @@ en:
           status: "Status"
           paused: "Paused"
           active: "Active"
+          back: "Back to queues"
+          empty: "No scheduled jobs in this queue"
         recurring_tasks:
           title: "Recurring Tasks"
           key: "Key"

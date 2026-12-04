@@ -16,7 +16,8 @@ module Tramway
 
         def draw_queues(mapper)
           mapper.instance_exec do
-            resources :queues, only: %i[index], param: :name, module: 'plugins/solid_queue' do
+            resources :queues, only: %i[index show], param: :name, module: 'plugins/solid_queue' do
+              delete 'jobs/:job_id', action: :destroy_job, on: :member, as: :destroy_job
               post :pause, on: :member
               post :resume, on: :member
               post :clear, on: :member

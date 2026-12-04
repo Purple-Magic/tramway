@@ -1,0 +1,38 @@
+- content_for :title, t('tramway.plugins.solid_queue.queues.show_title', default: 'Queue: %<name>s', name: @queue.name)
+
+= tramway_container do
+  .flex.justify-between.items-center
+    = tramway_title do
+      = content_for :title
+
+  = render 'tramway/plugins/solid_queue/subnav'
+
+  = tramway_button text: t('tramway.plugins.solid_queue.queues.back', default: 'Back to queues'),
+    path: queues_path, tag: :a, type: :inverse, size: :small
+
+  - if @jobs.empty?
+    %p.mt-4= t('tramway.plugins.solid_queue.queues.empty', default: 'No scheduled jobs in this queue')
+  - else
+    = tramway_table class: 'mt-4' do
+      = tramway_header headers: ['ID', t('tramway.plugins.solid_queue.jobs.class_name', default: 'Class'),
+        t('tramway.plugins.solid_queue.jobs.status', default: 'Status'),
+        t('tramway.plugins.solid_queue.jobs.scheduled_at', default: 'Scheduled at'),
+        t('tramway.table.actions_header')]
+      - @jobs.each do |job|
+        = tramway_row do
+          = tramway_cell do
+            = job.id
+          = tramway_cell do
+            = job.class_name
+          = tramway_cell do
+            = tramway_badge text: solid_queue_status_label(job.status),
+              type: solid_queue_status_badge_type(job.status)
+          = tramway_cell do
+            = job.scheduled_at
+          = tramway_cell do
+            .flex.gap-2
+              = tramway_button tag: :a, path: job_path(job.id), type: :inverse, size: :small do
+                %i.fa.fa-eye{ 'aria-hidden' => 'true' }
+              = tramway_button path: destroy_job_queue_path(@queue.name, job.id), method: :delete,
+                type: :danger, size: :small do
+                %i.fa.fa-trash{ 'aria-hidden' => 'true' }

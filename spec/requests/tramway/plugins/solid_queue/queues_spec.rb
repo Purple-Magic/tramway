@@ -51,6 +51,31 @@ describe 'Tramway SolidQueue Plugin Queues', type: :request do
     end
   end
 
+  describe 'GET /queues/:name' do
+    it 'links queue names and lists the queue jobs' do
+      SolidQueue::Job.create!(queue_name: 'mailers', class_name: 'MailerJob', active_job_id: SecureRandom.uuid)
+      SolidQueue::Job.create!(queue_name: 'other', class_name: 'OtherJob', active_job_id: SecureRandom.uuid)
+
+      get '/jobs/queues'
+      expect(response.body).to include('href="/jobs/queues/mailers"')
+
+      get '/jobs/queues/mailers'
+      expect(response.body).to include('MailerJob')
+      expect(response.body).not_to include('OtherJob')
+    end
+  end
+
+  describe 'DELETE /queues/:name/jobs/:job_id' do
+    it 'removes the job from the queue' do
+      job = SolidQueue::Job.create!(queue_name: 'mailers', class_name: 'MailerJob', active_job_id: SecureRandom.uuid)
+
+      delete "/jobs/queues/mailers/jobs/#{job.id}"
+
+      expect(response).to redirect_to('/jobs/queues/mailers')
+      expect(SolidQueue::Job.exists?(job.id)).to be(false)
+    end
+  end
+
   describe 'POST /queues/:name/pause' do
     it 'pauses the queue' do
       SolidQueue::Job.create!(queue_name: 'mailers', class_name: 'MailerJob', active_job_id: SecureRandom.uuid)

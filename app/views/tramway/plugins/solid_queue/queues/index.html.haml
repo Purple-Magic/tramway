@@ -20,7 +20,7 @@
       - @queues.each do |queue|
         = tramway_row do
           = tramway_cell do
-            = queue.name
+            = link_to queue.name, queue_path(queue.name)
           = tramway_cell do
             = queue.size
           = tramway_cell do

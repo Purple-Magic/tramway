@@ -9,6 +9,17 @@ module Tramway
           @queues = ::SolidQueue::Queue.all.sort_by(&:name)
         end
 
+        def show
+          @queue = queue
+          @jobs = queue_jobs.order(:scheduled_at, :id).page(params[:page])
+        end
+
+        def destroy_job
+          queue_jobs.find(params.expect(:job_id)).destroy
+
+          redirect_to queue_path(queue.name), notice: t('tramway.plugins.solid_queue.notices.destroyed')
+        end
+
         def pause
           queue.pause
 
@@ -28,6 +39,10 @@ module Tramway
         end
 
         private
+
+        def queue_jobs
+          ::SolidQueue::Job.where(queue_name: queue.name, finished_at: nil)
+        end
 
         def queue
           @queue ||= ::SolidQueue::Queue.find_by_name(params.expect(:name))

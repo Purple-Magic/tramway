@@ -1947,6 +1947,7 @@ It gives you:
   every job matching the currently active filters at once. Bulk actions and "Destroy all" run in the background
   (you'll see a flash message confirming the action was queued, not completed instantly) on their own dedicated
   worker queue, which `tramway:install` sets up for you.
+- Each queue name links to a page with that queue's unfinished jobs and a button to delete any of them.
 - A queues list with size/running/latency/throughput, and pause/resume/clear actions per queue. "Size" only counts
   jobs waiting to run — "Running" shows jobs currently executing on that queue, so a queue processing one big job
   (e.g. a large "Destroy all") doesn't look idle just because nothing is waiting behind it.
