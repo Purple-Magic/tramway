@@ -35,6 +35,7 @@ module Tramway
       @left_items = options[:left_items]
       @right_items = options[:right_items]
       @direction = options[:direction].presence&.to_sym || :vertical
+      @show_version = options.fetch(:show_version, true)
     end
 
     def navbar_classes
@@ -43,6 +44,14 @@ module Tramway
       classes.concat(VERTICAL_NAVBAR_CLASSES + VERTICAL_DESKTOP_NAVBAR_CLASSES) if vertical?
 
       classes.join(' ')
+    end
+
+    def show_version?
+      @show_version != false
+    end
+
+    def tramway_version
+      Tramway::VERSION
     end
 
     def brand_initial

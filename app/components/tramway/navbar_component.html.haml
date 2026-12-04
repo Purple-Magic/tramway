@@ -35,6 +35,8 @@
               = item
 
       .pt-6
+    - if show_version?
+      %small.tramway-navbar__version.block.pb-3.text-center.text-xs.opacity-60= "Tramway v#{tramway_version}"
     %button#mobile-menu-close-button.tramway-button.tramway-button--secondary.tramway-button--lg.w-full{ role: :button }
       Close
 - else
@@ -86,6 +88,9 @@
           %button#desktop-navbar-toggle-button{ class: desktop_vertical_toggle_button_classes, type: :button, aria: { controls: 'desktop-navbar', expanded: 'true', label: desktop_vertical_toggle_button_label(expanded: true) } }
             %i#desktop-navbar-toggle-icon{ class: desktop_vertical_toggle_icon_classes(expanded: true), aria: { hidden: true } }
 
+      - if show_version?
+        %small.tramway-navbar-version.block.w-full.pt-2.text-center.text-xs.opacity-60.truncate= "v#{tramway_version}"
+
     #mobile-menu{ class: mobile_menu_classes }
       .flex.flex-1.flex-col
         .flex-1
@@ -100,6 +105,8 @@
                 = item
 
         .pt-6
+      - if show_version?
+        %small.tramway-navbar__version.block.pb-3.text-center.text-xs.opacity-60= "Tramway v#{tramway_version}"
       %button#mobile-menu-close-button.tramway-button.tramway-button--secondary.tramway-button--lg.w-full{ role: :button }
         Close
 
@@ -134,6 +141,10 @@
         html[data-tramway-navbar-expanded="false"] #desktop-navbar-content {
           opacity: 1;
           pointer-events: auto;
+        }
+
+        html[data-tramway-navbar-expanded="false"] .tramway-navbar-version {
+          display: none;
         }
 
         html[data-tramway-navbar-expanded="false"] #desktop-navbar-content .tramway-navbar-item-label {

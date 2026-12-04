@@ -1115,6 +1115,7 @@ background:
   color: Css-color. Supports all named CSS colors and HEX colors
   intensity: Color intensity. Range: **100..950**. Used by Tailwind. Not supported in case of using HEX color in the background.color
 with_entities: Show Tramway CRUD index page links to navbar. Default: true
+show_version: Show the Tramway gem version at the bottom of the navbar (and of the mobile menu). Default: true. Pass false to hide it
 ```
 
 When you use the default vertical navbar layout, it renders as a fixed left sidebar on desktop. The icon-only

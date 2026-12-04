@@ -12,7 +12,7 @@ collapsible left sidebar (`direction: :vertical`, the default).
 ```
 
 See the [main README's Tramway Navbar section](https://github.com/Purple-Magic/tramway#tramway-navbar) for the full
-list of options (`title`, `title_link`, `direction`, `background`, `with_entities`), and its
+list of options (`title`, `title_link`, `direction`, `background`, `with_entities`, `show_version`), and its
 [Icons on navbar items](https://github.com/Purple-Magic/tramway#icons-on-navbar-items) section for the `icon:`
 option.
 
@@ -46,3 +46,8 @@ and on every toggle), so the pre-paint CSS and the controller's own classes alwa
 other.
 
 In short: the collapsed state is visually correct from the very first paint, with no flicker.
+
+## Tramway version at the bottom
+
+By default the navbar shows the installed Tramway gem version (e.g. `v5.0.1beta1`) at the bottom of the sidebar and
+of the mobile menu. Pass `show_version: false` to hide it. In the collapsed icon-only sidebar the version is hidden.

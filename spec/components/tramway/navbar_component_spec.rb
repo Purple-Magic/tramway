@@ -11,6 +11,20 @@ describe Tramway::NavbarComponent, type: :component do
     end
   end
 
+  context 'with version display' do
+    it 'shows the Tramway version by default' do
+      render_inline(described_class.new(title: 'Purple Magic'))
+
+      expect(page).to have_css '.tramway-navbar-version', text: "v#{Tramway::VERSION}"
+    end
+
+    it 'hides the version with show_version: false' do
+      render_inline(described_class.new(title: 'Purple Magic', show_version: false))
+
+      expect(page).not_to have_text "v#{Tramway::VERSION}"
+    end
+  end
+
   context 'with mobile controls' do
     it 'renders a bottom close button for mobile menu' do
       render_inline(described_class.new(title: 'Purple Magic'))
