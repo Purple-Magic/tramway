@@ -1953,6 +1953,13 @@ It gives you:
   jobs waiting to run — "Running" shows jobs currently executing on that queue, so a queue processing one big job
   (e.g. a large "Destroy all") doesn't look idle just because nothing is waiting behind it.
 - A recurring tasks list with the ability to enqueue a task immediately.
+- Built for big Solid Queue tables: status counters stop at 10 000 (shown as "10 000+") and are cached for 15 s;
+  the jobs list uses "Previous / Next" keyset pagination (`before_id` / `after_id` instead of `page`); search matches
+  class names / Active Job ids by prefix (or a job id); the queue/class dropdowns come from the 5 000 most recent jobs.
+  On PostgreSQL every page query is capped by `statement_timeout` (5 s by default,
+  `TRAMWAY_SOLID_QUEUE_STATEMENT_TIMEOUT_MS` to change it) and shows a "narrow your filter" message instead of a
+  gateway timeout. An "Auto-refresh" checkbox on the jobs page turns the periodic refresh off. See
+  [docs/users/tramway_solid_queue_plugin.md](docs/users/tramway_solid_queue_plugin.md) for indexes and load testing.
 - Jobs, queues, and recurring tasks lists (and the job detail page) refresh themselves in the background every few
   seconds, so job status changes show up without reloading the page.
 

@@ -68,6 +68,12 @@ en:
           message: "Message"
           all_queues: "All queues"
           all_classes: "All classes"
+        timeout:
+          message: "Too much data to show. Narrow the filter (status, queue, class or search) and try again."
+        pagination:
+          previous: "Previous"
+          next: "Next"
+          auto_refresh: "Auto-refresh"
         queues:
           title: "Queues"
           name: "Name"

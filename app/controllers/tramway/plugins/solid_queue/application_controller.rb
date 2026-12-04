@@ -15,6 +15,8 @@ module Tramway
         helper Tramway::Plugins::SolidQueue::JobsHelper
         include Rails.application.routes.url_helpers
 
+        include Tramway::Plugins::SolidQueue::StatementTimeout
+
         before_action :ensure_solid_queue_available!
 
         private

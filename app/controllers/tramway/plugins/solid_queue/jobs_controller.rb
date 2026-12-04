@@ -6,10 +6,9 @@ module Tramway
       # Lists, filters and manages SolidQueue jobs for the plugin dashboard
       class JobsController < ApplicationController
         def index
-          @jobs = jobs_filter.jobs.order(id: :desc).page(params[:page])
+          @jobs_page = jobs_filter.page(before_id: params[:before_id], after_id: params[:after_id])
           @status_counts = jobs_filter.status_counts
-          @queue_names = ::SolidQueue::Job.distinct.order(:queue_name).pluck(:queue_name)
-          @class_names = ::SolidQueue::Job.distinct.order(:class_name).pluck(:class_name)
+          @queue_names, @class_names = jobs_filter.filter_options
         end
 
         def show
@@ -55,7 +54,7 @@ module Tramway
         def destroy_all
           Tramway::SolidQueue::DestroyAllJob.perform_later(filter_params)
 
-          redirect_to jobs_path(request.query_parameters.except('page')),
+          redirect_to jobs_path(request.query_parameters.except('page', 'before_id', 'after_id')),
                       notice: t('tramway.plugins.solid_queue.notices.destroy_all_enqueued')
         end
 

@@ -75,3 +75,8 @@ RSpec/NamedSubject:
 AllCops:
   TargetRubyVersion: 4.0
   NewCops: enable
+
+# The load generator bulk-inserts millions of rows on purpose; validations/callbacks would make it unusably slow.
+Rails/SkipsModelValidations:
+  Exclude:
+    - spec/support/solid_queue_load_generator.rb

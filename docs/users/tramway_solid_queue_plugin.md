@@ -63,3 +63,23 @@ background, so you'll see job/queue status changes (e.g. a job moving from "Read
 without reloading the page. A refresh never interrupts you: it skips updating while you have a checkbox checked in
 the jobs list (so your bulk selection isn't lost) or while you're typing/focused in a field inside the refreshed
 area.
+
+## Large tables
+
+- Status counters are capped at 10 000 (`COUNT` over a `LIMIT 10001` subquery) and cached for 15 seconds.
+- Jobs are paginated by `id` (`before_id` / `after_id`), never with `OFFSET` or a total `COUNT`.
+- Status filters use `id IN (SELECT job_id FROM solid_queue_<status>_executions)`; no `JOIN` and no `DISTINCT`.
+- Each page's executions are preloaded, so showing statuses costs a fixed number of queries.
+- Search is prefix-only (`class_name`, `active_job_id`) or an exact job id.
+- On PostgreSQL, page queries run under `SET LOCAL statement_timeout` (default 5000 ms, set
+  `TRAMWAY_SOLID_QUEUE_STATEMENT_TIMEOUT_MS`); on timeout a "narrow your filter" page is shown with HTTP 503.
+- Bulk actions already work in batches of 1000.
+- Recommended indexes (Tramway does not change your schema): Solid Queue's own `job_id` unique indexes on every
+  `solid_queue_*_executions` table, plus `solid_queue_jobs (class_name)`, `(queue_name)`, `(finished_at)` and
+  `(active_job_id)` — prefix `LIKE` needs a `text_pattern_ops` index on PostgreSQL to use them.
+
+### Load testing
+
+`BENCHMARK=1 BENCHMARK_JOBS=1000000 bundle exec appraisal rails-8.1 bundle exec rspec spec/benchmarks` fills the
+dummy database via `spec/support/solid_queue_load_generator.rb` and checks every dashboard page answers in under
+1 second. Use PostgreSQL for meaningful numbers.

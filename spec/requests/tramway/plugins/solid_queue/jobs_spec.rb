@@ -250,4 +250,26 @@ describe 'Tramway SolidQueue Plugin Jobs', type: :request do
       expect(enqueued.arguments['arguments'].first.except('_aj_hash_with_indifferent_access')).to eq({})
     end
   end
+
+  describe 'statement timeout and pagination' do
+    it 'shows a readable message instead of failing when the database cancels a slow query' do
+      allow(Tramway::SolidQueue::JobsFilter).to receive(:new).and_raise(ActiveRecord::QueryCanceled)
+      allow_any_instance_of(Tramway::Plugins::SolidQueue::JobsController)
+        .to receive(:statement_timeout_supported?).and_return(false)
+
+      get '/jobs'
+
+      expect(response).to have_http_status(:service_unavailable)
+      expect(response.body).to include('tramway-solid-queue-timeout')
+    end
+
+    it 'links to the next page with before_id once there are more jobs than fit one page' do
+      26.times { create_ready_job }
+
+      get '/jobs'
+
+      expect(response.body).to include('before_id=')
+      expect(response.body).not_to include('after_id=')
+    end
+  end
 end

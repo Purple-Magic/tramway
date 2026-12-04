@@ -1,0 +1,10 @@
+= tramway_container do
+  = tramway_title do
+    = t('tramway.plugins.solid_queue.jobs.title', default: 'Background Jobs')
+
+  = render 'tramway/plugins/solid_queue/subnav'
+
+  .mt-4#tramway-solid-queue-timeout
+    = tramway_badge text: t('tramway.plugins.solid_queue.timeout.message',
+      default: 'Too much data to show. Narrow the filter (status, queue, class or search) and try again.'),
+      type: :warning

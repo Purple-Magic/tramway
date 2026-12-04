@@ -590,13 +590,48 @@ class AutoRefresh extends Controller {
     interval: { type: Number, default: 4000 }
   }
 
+  static STORAGE_KEY = 'tramway-auto-refresh'
+
   connect() {
     this.refreshing = false
+    if (this.enabled()) this.start()
+    this.syncToggles()
+  }
+
+  start() {
+    this.stop()
     this.timer = setInterval(() => this.refresh(), this.intervalValue)
   }
 
-  disconnect() {
+  stop() {
     clearInterval(this.timer)
+  }
+
+  // Bound to an optional checkbox (`data-action="change->tramway--auto-refresh#toggle"`); the choice is remembered.
+  toggle(event) {
+    try {
+      window.localStorage.setItem(AutoRefresh.STORAGE_KEY, event.target.checked ? 'on' : 'off')
+    } catch {
+      // storage unavailable: the choice just isn't remembered
+    }
+
+    event.target.checked ? this.start() : this.stop()
+  }
+
+  enabled() {
+    try {
+      return window.localStorage.getItem(AutoRefresh.STORAGE_KEY) !== 'off'
+    } catch {
+      return true
+    }
+  }
+
+  syncToggles() {
+    this.element.querySelectorAll('[data-tramway-auto-refresh-toggle]').forEach((box) => { box.checked = this.enabled() })
+  }
+
+  disconnect() {
+    this.stop()
   }
 
   async refresh() {
