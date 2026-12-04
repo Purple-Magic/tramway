@@ -99,7 +99,8 @@ module Tramway
 
     def desktop_vertical_content_classes
       [
-        'tramway-navbar-desktop-vertical-content flex w-full flex-1 flex-col gap-3 overflow-y-auto overflow-hidden',
+        'tramway-navbar-desktop-vertical-content flex w-full min-h-0 flex-1 flex-col gap-3',
+        'overflow-y-auto overflow-hidden',
         'transition-opacity duration-300 ease-out-strong'
       ].join(' ')
     end

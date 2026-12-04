@@ -89,7 +89,7 @@
             %i#desktop-navbar-toggle-icon{ class: desktop_vertical_toggle_icon_classes(expanded: true), aria: { hidden: true } }
 
       - if show_version?
-        %small.tramway-navbar-version.block.w-full.pt-2.text-center.text-xs.opacity-60.truncate= "v#{tramway_version}"
+        %small.tramway-navbar-version.block.w-full.flex-none.mt-auto.pt-2.text-center.text-xs.opacity-60.truncate= "v#{tramway_version}"
 
     #mobile-menu{ class: mobile_menu_classes }
       .flex.flex-1.flex-col

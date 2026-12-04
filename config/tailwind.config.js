@@ -75,6 +75,7 @@ module.exports = {
     'w-fit',
     'opacity-60',
     'pb-3',
+    'mt-auto',
     'pt-2',
     'block',
     'text-xs',
