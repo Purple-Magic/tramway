@@ -252,15 +252,16 @@ describe 'Tramway SolidQueue Plugin Jobs', type: :request do
   end
 
   describe 'statement timeout and pagination' do
-    it 'shows a readable message instead of failing when the database cancels a slow query' do
-      allow(Tramway::SolidQueue::JobsFilter).to receive(:new).and_raise(ActiveRecord::QueryCanceled)
-      allow_any_instance_of(Tramway::Plugins::SolidQueue::JobsController)
-        .to receive(:statement_timeout_supported?).and_return(false)
+    it 'still renders the page with a notice when a slow section is cancelled by the database' do
+      create_ready_job(class_name: 'FirstJob')
+      allow_any_instance_of(Tramway::SolidQueue::JobsFilter).to receive(:status_counts)
+        .and_raise(ActiveRecord::QueryCanceled)
 
       get '/jobs'
 
-      expect(response).to have_http_status(:service_unavailable)
+      expect(response).to have_http_status(:ok)
       expect(response.body).to include('tramway-solid-queue-timeout')
+      expect(response.body).to include('FirstJob')
     end
 
     it 'links to the next page with before_id once there are more jobs than fit one page' do

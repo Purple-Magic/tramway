@@ -7,12 +7,16 @@
 
   = render 'tramway/plugins/solid_queue/subnav'
 
+  - if @degraded.present?
+    #tramway-solid-queue-timeout.mt-2
+      = tramway_badge text: t('tramway.plugins.solid_queue.timeout.message'), type: :warning
+
   %div{ data: { controller: 'tramway--auto-refresh' } }
     #tramway-solid-queue-jobs-status-filters.flex.flex-wrap.gap-2.mt-2{ data: { 'tramway--auto-refresh-target': 'refreshable' } }
-      - @status_counts.each do |status, count|
+      - (@status_counts || Tramway::SolidQueue::JobsFilter::STATUS_FILTERS.keys.index_with { nil }).each do |status, count|
         - status_params = request.query_parameters.except('page').merge(status:)
         - button_type = status == params[:status] ? :primary : :inverse
-        = tramway_button text: "#{solid_queue_status_label(status)} · #{solid_queue_count_label(count)}",
+        = tramway_button text: "#{solid_queue_status_label(status)} · #{count.nil? ? '…' : solid_queue_count_label(count)}",
           path: jobs_path(status_params), type: button_type, size: :small
 
       - if params[:status].present?
@@ -59,7 +63,7 @@
           t('tramway.plugins.solid_queue.jobs.status', default: 'Status'),
           t('tramway.plugins.solid_queue.jobs.scheduled_at', default: 'Scheduled at'),
           t('tramway.table.actions_header')]
-        - @jobs_page.jobs.each do |job|
+        - (@jobs_page&.jobs || []).each do |job|
           = tramway_row do
             = tramway_cell do
               = check_box_tag 'job_ids[]', job.id, false, id: "tramway-solid-queue-job-#{job.id}",
@@ -90,9 +94,9 @@
 
       .flex.justify-center.mt-4.gap-2
         - page_params = request.query_parameters.except('page', 'before_id', 'after_id')
-        - if @jobs_page.prev_after_id
+        - if @jobs_page&.prev_after_id
           = tramway_button text: t('tramway.plugins.solid_queue.pagination.previous', default: 'Previous'),
-            path: jobs_path(page_params.merge(after_id: @jobs_page.prev_after_id)), tag: :a, type: :inverse, size: :small
-        - if @jobs_page.next_before_id
+            path: jobs_path(page_params.merge(after_id: @jobs_page&.prev_after_id)), tag: :a, type: :inverse, size: :small
+        - if @jobs_page&.next_before_id
           = tramway_button text: t('tramway.plugins.solid_queue.pagination.next', default: 'Next'),
-            path: jobs_path(page_params.merge(before_id: @jobs_page.next_before_id)), tag: :a, type: :inverse, size: :small
+            path: jobs_path(page_params.merge(before_id: @jobs_page&.next_before_id)), tag: :a, type: :inverse, size: :small

@@ -6,9 +6,9 @@ module Tramway
       # Lists, filters and manages SolidQueue jobs for the plugin dashboard
       class JobsController < ApplicationController
         def index
-          @jobs_page = jobs_filter.page(before_id: params[:before_id], after_id: params[:after_id])
-          @status_counts = jobs_filter.status_counts
-          @queue_names, @class_names = jobs_filter.filter_options
+          @jobs_page = guarded(:jobs) { jobs_filter.page(before_id: params[:before_id], after_id: params[:after_id]) }
+          @status_counts = guarded(:counts) { jobs_filter.status_counts }
+          @queue_names, @class_names = guarded(:options) { jobs_filter.filter_options } || [[], []]
         end
 
         def show
@@ -59,6 +59,15 @@ module Tramway
         end
 
         private
+
+        # Runs one page section in its own savepoint; a slow section is reported in `@degraded`
+        # and renders as a placeholder, so the rest of the page always shows.
+        def guarded(section, &)
+          ::SolidQueue::Record.transaction(requires_new: true, &)
+        rescue ActiveRecord::QueryCanceled
+          (@degraded ||= []) << section
+          nil
+        end
 
         def job
           @job ||= ::SolidQueue::Job.find(params.expect(:id))
