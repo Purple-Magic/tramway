@@ -5,6 +5,8 @@
 - Solid Queue plugin is safe on huge tables: capped and cached status counters, keyset pagination, prefix-only
   search, sampled filter dropdowns, no N+1 on statuses, `statement_timeout` guard, auto-refresh toggle.
 - `tramway_navbar` shows the Tramway version at the bottom (`show_version:`).
+- Solid Queue plugin: queue names on the Queues tab link to a page with the queue's jobs and a per-job delete.
+- The jobs page degrades per section (counters, list, filters) on a database timeout, so it always shows something.
 
 ## 5.0.0
 
