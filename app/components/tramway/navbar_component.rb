@@ -26,7 +26,7 @@ module Tramway
     MOBILE_BUTTON_CLASSES = %w[tramway-navbar__toggle].freeze
 
     MOBILE_MENU_CLASSES = %w[
-      tramway-navbar__mobile-menu fixed inset-0 z-50 hidden h-screen w-screen flex flex-col border-r px-4 py-6
+      tramway-navbar__mobile-menu fixed inset-0 z-50 hidden h-dvh w-screen flex flex-col border-r px-4 py-6
       transition-transform transform -translate-x-full duration-300 ease-in-out pt-16 justify-between
     ].freeze
 

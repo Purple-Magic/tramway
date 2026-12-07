@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.0.1.1
+
+- Fixed the mobile `tramway_navbar` menu: when there are more items than fit on the screen, the list now scrolls above the pinned Close button (the menu also uses the dynamic viewport height, so Close is not hidden under the browser UI).
+
 ## 5.0.1
 
 - Solid Queue plugin is safe on huge tables: capped and cached status counters, keyset pagination, prefix-only

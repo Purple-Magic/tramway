@@ -25,6 +25,15 @@ describe Tramway::NavbarComponent, type: :component do
     end
   end
 
+  context 'with a long mobile menu' do
+    it 'makes the item list scrollable above the pinned Close button' do
+      render_inline(described_class.new(title: 'Purple Magic'))
+
+      expect(page).to have_css '#mobile-menu .tramway-navbar__mobile-scroll.overflow-y-auto.min-h-0'
+      expect(page).to have_css '#mobile-menu.h-dvh'
+    end
+  end
+
   context 'with mobile controls' do
     it 'renders a bottom close button for mobile menu' do
       render_inline(described_class.new(title: 'Purple Magic'))

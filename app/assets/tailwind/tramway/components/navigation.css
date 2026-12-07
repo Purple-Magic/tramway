@@ -95,6 +95,12 @@
     }
   }
 
+  /* Long menus scroll inside the mobile menu, above the pinned Close button */
+  .tramway-navbar__mobile-scroll {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
   .tramway-navbar__mobile-menu {
     border-color: var(--tramway-color-border);
     background-color: var(--tramway-color-surface);
