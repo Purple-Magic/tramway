@@ -46,6 +46,8 @@ module Tramway
         component 'tramway/table/row',
                   cells: options.delete(:cells),
                   href: options.delete(:href),
+                  type: options.delete(:type),
+                  color: options.delete(:color),
                   options:,
                   &
       end

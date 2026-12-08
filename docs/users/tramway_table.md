@@ -28,3 +28,12 @@ than the screen.
 On the entities index page, the pagination controls and the "page X of Y" hint (`page_entries_info`) render outside
 of `tramway_table`, below the scroll container, so they stay put and visible regardless of how far the table is
 scrolled horizontally.
+
+## Highlighted rows (`type:` on `tramway_row`)
+
+`tramway_row` reuses `Tramway::ColorsMethods`, the same type-to-variant mapping as `tramway_button`, so every button
+type works. The variant becomes a `tramway-data-table__row--<variant>` class (or `--tint` plus `tramway-tint--<color>`
+for a Tailwind color name passed via `color:`). Each variant only sets `--tramway-row-accent`; the shared rule mixes
+10% of it into the row surface (18% on hover for linked rows) and draws a 3px inset `box-shadow` bar on the leading
+edge. An inset shadow is used so the bar never shifts the layout, and the cell text color is left untouched for
+contrast. Rows without `type:`/`color:` get no variant class.

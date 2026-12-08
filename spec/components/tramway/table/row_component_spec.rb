@@ -76,4 +76,42 @@ describe Tramway::Table::RowComponent, type: :component do
       'grid-template-columns: repeat(2, minmax(12rem, 1fr)); min-width: 25.5rem'
     )
   end
+
+  describe 'type:' do
+    def render_row(**args)
+      component = described_class.new(cells: [%w[Name Alice]], **args)
+      allow(component).to receive(:tramway_table_size).and_return(:medium)
+      render_inline(component)
+    end
+
+    it 'adds no variant class without type' do
+      render_row
+
+      expect(page.find('.div-table-row')[:class]).not_to include('tramway-data-table__row--')
+    end
+
+    {
+      primary: 'primary', hope: 'primary', love: 'primary', danger: 'danger', rage: 'danger',
+      success: 'success', will: 'success', warning: 'warning', greed: 'warning', fear: 'warning',
+      default: 'secondary', compassion: 'secondary', inverse: 'ghost', submit: 'submit'
+    }.each do |type, variant|
+      it "maps type #{type} to the #{variant} variant" do
+        render_row(type:)
+
+        expect(page).to have_css(".div-table-row.tramway-data-table__row--#{variant}")
+      end
+    end
+
+    it 'supports a Tailwind color name through color:' do
+      render_row(color: :teal)
+
+      expect(page).to have_css('.div-table-row.tramway-data-table__row--tint.tramway-tint--teal')
+    end
+
+    it 'combines type with href' do
+      render_row(type: :danger, href: '/x')
+
+      expect(page).to have_css('a.tramway-data-table__row--danger.tramway-data-table__row--clickable')
+    end
+  end
 end

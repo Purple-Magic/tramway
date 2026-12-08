@@ -1427,6 +1427,18 @@ Use the optional `href:` argument on `tramway_row` to turn an entire row into a 
 background and gain pointer and hover styles (`cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700`) to indicate
 interactivity.
 
+Use the optional `type:` argument on `tramway_row` to highlight a row. It accepts the same types as `tramway_button`
+(`:primary`, `:success`, `:warning`, `:danger`, `:hope`, `:will`, `:greed`, `:rage`, `:love`, `:fear`, `:compassion`,
+`:submit`, `:secondary`, `:inverse`, ...). A highlighted row gets a soft tint of the type color and an accent bar on its
+leading edge; text stays readable. Like buttons, `color:` also accepts a Tailwind color name such as `:teal`. Rows
+without `type:` look as before, and `type:` combines with `href:`.
+
+```erb
+<%= tramway_row type: :danger do %>
+  <%= tramway_cell { 'Overdue' } %>
+<% end %>
+```
+
 ```erb
 <%= tramway_table size: :large, class: 'max-w-3xl border border-gray-200', data: { controller: 'table' } do %>
   <%= tramway_header headers: ['Name', 'Email'] %>

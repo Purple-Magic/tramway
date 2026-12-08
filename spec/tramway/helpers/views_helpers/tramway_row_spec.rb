@@ -13,7 +13,7 @@ RSpec.describe Tramway::Helpers::ViewsHelper, type: :view do
   describe '#tramway_row' do
     let(:row_block) { proc {} }
     let(:row_component_arguments) do
-      { cells: %w[first second], href: '/rows/1', options: { class: 'row' } }
+      { cells: %w[first second], href: '/rows/1', type: nil, color: nil, options: { class: 'row' } }
     end
     let(:row_helper_arguments) { { cells: %w[first second], href: '/rows/1', class: 'row' } }
 

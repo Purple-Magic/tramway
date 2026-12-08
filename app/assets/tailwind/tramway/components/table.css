@@ -76,6 +76,45 @@
     cursor: pointer;
   }
 
+  /*
+   * Typed rows (`tramway_row type: :danger`): a soft wash of the type color over the surface plus a 3px accent bar
+   * on the leading edge. The bar is an inset shadow, so it never shifts the layout, and text keeps its normal
+   * color to stay readable. Every variant only sets `--tramway-row-accent`.
+   */
+  .tramway-data-table__row--primary,
+  .tramway-data-table__row--secondary,
+  .tramway-data-table__row--ghost,
+  .tramway-data-table__row--success,
+  .tramway-data-table__row--submit,
+  .tramway-data-table__row--warning,
+  .tramway-data-table__row--danger,
+  .tramway-data-table__row--tint {
+    background-color: color-mix(in srgb, var(--tramway-row-accent) 10%, var(--tramway-color-surface));
+    box-shadow: inset 3px 0 0 var(--tramway-row-accent);
+  }
+
+  .tramway-data-table__row--primary { --tramway-row-accent: var(--tramway-color-accent); }
+  .tramway-data-table__row--secondary { --tramway-row-accent: var(--tramway-color-border-strong); }
+  .tramway-data-table__row--ghost { --tramway-row-accent: var(--tramway-color-text-muted); }
+  .tramway-data-table__row--success { --tramway-row-accent: var(--tramway-color-success); }
+  .tramway-data-table__row--submit { --tramway-row-accent: var(--tramway-color-success-solid); }
+  .tramway-data-table__row--warning { --tramway-row-accent: var(--tramway-color-warning); }
+  .tramway-data-table__row--danger { --tramway-row-accent: var(--tramway-color-danger); }
+  .tramway-data-table__row--tint { --tramway-row-accent: var(--tramway-tint, currentColor); }
+
+  @media (hover: hover) {
+    .tramway-data-table__row--clickable.tramway-data-table__row--primary:hover,
+    .tramway-data-table__row--clickable.tramway-data-table__row--secondary:hover,
+    .tramway-data-table__row--clickable.tramway-data-table__row--ghost:hover,
+    .tramway-data-table__row--clickable.tramway-data-table__row--success:hover,
+    .tramway-data-table__row--clickable.tramway-data-table__row--submit:hover,
+    .tramway-data-table__row--clickable.tramway-data-table__row--warning:hover,
+    .tramway-data-table__row--clickable.tramway-data-table__row--danger:hover,
+    .tramway-data-table__row--clickable.tramway-data-table__row--tint:hover {
+      background-color: color-mix(in srgb, var(--tramway-row-accent) 18%, var(--tramway-color-surface));
+    }
+  }
+
   .tramway-data-table__cell {
     min-width: 0;
     padding: 0.75rem 0.5rem;

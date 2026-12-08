@@ -138,6 +138,22 @@
             = tramway_cell { 'A row with a very long name that should truncate nicely' }
             = tramway_cell { 'long.email.address.that.truncates@example.com' }
             = tramway_cell { 'Manager' }
+          = tramway_row type: :primary do
+            = tramway_cell { 'Primary row' }
+            = tramway_cell { 'primary@example.com' }
+            = tramway_cell { 'Typed' }
+          = tramway_row type: :success do
+            = tramway_cell { 'Success row' }
+            = tramway_cell { 'success@example.com' }
+            = tramway_cell { 'Typed' }
+          = tramway_row type: :warning do
+            = tramway_cell { 'Warning row' }
+            = tramway_cell { 'warning@example.com' }
+            = tramway_cell { 'Typed' }
+          = tramway_row type: :danger do
+            = tramway_cell { 'Danger row' }
+            = tramway_cell { 'danger@example.com' }
+            = tramway_cell { 'Typed' }
         %p.tramway-empty-state No records yet
 
       %section#pagination.flex.flex-col.gap-3

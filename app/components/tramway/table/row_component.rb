@@ -6,6 +6,7 @@ module Tramway
     class RowComponent < Tramway::BaseComponent
       include ContentCells
       include GridColumns
+      include Tramway::ColorsMethods
 
       SIZE_CLASSES = {
         small: {
@@ -26,6 +27,8 @@ module Tramway
 
       option :cells, optional: true, default: -> { [] }
       option :href, optional: true
+      option :type, optional: true
+      option :color, optional: true
       option :options, optional: true, default: -> { {} }
 
       def default_attributes
@@ -45,7 +48,7 @@ module Tramway
       end
 
       def row_grid_classes
-        size_classes.fetch(:row)
+        [size_classes.fetch(:row), *type_classes].join(' ')
       end
 
       def link_row_classes
@@ -74,6 +77,13 @@ module Tramway
         return if context.respond_to?(:tramway_inside_cell=)
 
         context.singleton_class.attr_accessor :tramway_inside_cell
+      end
+
+      # A row without `type:`/`color:` keeps the plain table surface.
+      def type_classes
+        return [] if type.blank? && color.blank?
+
+        variant_classes('tramway-data-table__row')
       end
 
       def size_classes
