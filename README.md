@@ -110,6 +110,18 @@ class UserDecorator < Tramway::BaseDecorator
 end
 ```
 
+Optionally, highlight rows on the entities index page by overriding `row_type` in the decorator. It returns `nil`
+(a plain row) by default; return any `tramway_row` type (`:danger`, `:success`, `:warning`, `:primary`, ...) to color
+the row of that record:
+
+```ruby
+class UserDecorator < Tramway::BaseDecorator
+  def row_type
+    :danger if object.blocked?
+  end
+end
+```
+
 **Step 4**
 
 If you ran `bin/rails g tramway:install`, the install generator already copied the Tailwind safelist to

@@ -88,6 +88,9 @@ module Tramway
 
     def show_path = nil
 
+    # Type of this record's row on entities#index (same values as `tramway_row type:`). `nil` keeps the plain row.
+    def row_type = nil
+
     def show_attributes
       []
     end
