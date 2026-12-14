@@ -1134,6 +1134,7 @@ left intact since it aids comprehension without moving anything.
 
 Tramway now ships with Font Awesome loaded through the engine, and the vertical navbar collapse control uses a
 single `fa-chevron-left` icon for both states (rotated when collapsed).
+When the sidebar is collapsed, hovering the blue brand icon reveals a right-arrow chevron on it, signalling that a click expands the sidebar.
 Tramway ships a plain `font-awesome.css` asset for Propshaft compatibility and adds Font Awesome's font
 directory to the host app asset load path, so `stylesheet_link_tag "font-awesome"` resolves without extra
 app-side asset configuration.
