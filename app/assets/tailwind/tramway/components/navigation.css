@@ -251,6 +251,15 @@
     border-color: transparent;
     color: transparent;
   }
+
+  @media (hover: hover) {
+    html[data-tramway-navbar-expanded='false'] .tramway-navbar__collapse:hover,
+    html[data-tramway-navbar-expanded='false'] .tramway-navbar__collapse:focus-visible {
+      border-color: var(--tramway-color-accent);
+      background-color: var(--tramway-color-accent);
+      color: var(--tramway-color-on-accent);
+    }
+  }
 }
 
 /* Collapsed-sidebar tooltip bubble (positioned by the `tramway-navbar` controller) */

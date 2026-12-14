@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.0.3
+
+- Collapsed `tramway_navbar`: hovering (or focusing) the blue brand icon now shows a right-arrow chevron on it, hinting that a click expands the sidebar.
+
 ## 5.0.0
 
 ### Breaking (visual)
